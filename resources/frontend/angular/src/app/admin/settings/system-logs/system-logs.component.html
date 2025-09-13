@@ -1,0 +1,32 @@
+<div class="list-container">
+    <div class="table-container">
+      <table mat-table [dataSource]="history">
+  
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header disableClear>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            @if (row.action == 'Update Details') {
+              @if (user.id == row.userid) {
+                {{"You updated your account details and changed password on " | lowercaseFirst}} {{row.created_at | date: "MMMM dd, yyyy 'at' h:mm a."}}
+              }@else {
+                {{row.name.split(',')[0]}} {{row.name.split(',')[2]}} {{"updated his/her account details and changed password on " | lowercaseFirst}} {{row.created_at | date: "MMMM dd, yyyy 'at' h:mm a."}}
+              }
+            } @else if (row.action == 'Update without password'){
+              @if (user.id == row.userid) {
+                {{"You updated your account details without changing password on " | lowercaseFirst}} {{row.created_at | date: "MMMM dd, yyyy 'at' h:mm a."}}
+              } @else {
+                {{row.name.split(',')[0]}} {{row.name.split(',')[2]}} {{"updated his/her account details without changing password on " | lowercaseFirst}} {{row.created_at | date: "MMMM dd, yyyy 'at' h:mm a."}}
+              }
+            } @else {
+              {{user.id == row.userid ? "You" : (row.name.split(',')[0] + ' ' + row.name.split(',')[2])  }} {{row.did | lowercaseFirst}} {{row.created_at | date: "MMMM dd, yyyy 'at' h:mm a."}}
+            }
+          </td>
+        </ng-container>
+  
+        <tr mat-header-row *matHeaderRowDef="displayedColumns sticky: true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+      
+    </div>
+    <mat-paginator #paginator pageSize="30" [length]="resultsLength" [pageSizeOptions]="[15, 30, 50, 70, 100]"></mat-paginator>
+  </div>

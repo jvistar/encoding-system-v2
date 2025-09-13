@@ -1,0 +1,102 @@
+:host {
+  display: flex;
+  flex: 1 1 0;
+  height: 100%;
+  flex-direction: column;
+
+  mat-toolbar {
+    display: flex;
+    flex-direction: row;
+    background-color: #fff;
+    justify-content: space-between;
+
+    .content-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .heading-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .list-container {
+    background-color: #fff;
+    height: calc(100% - 64px - 32px);
+    max-height: calc(100% - 64px - 32px - 32px);
+    margin: 32px;
+    border-radius: 6px;
+    
+    .table-container {
+      overflow-y: auto;
+      height: calc(100% - 56px);
+      max-height: calc(100% - 56px);
+      border-radius: 8px;
+
+      table {
+        width: 100%;
+        
+        /* .cdk-column-lastname, .cdk-column-firstname, .cdk-column-purok {
+          width: 164px;
+          min-width: 164px;
+        } */
+
+        .cdk-column-actions {
+          width: 64px;
+          max-width: 64px;
+          padding-right: 0px;
+        }
+
+        .cdk-column-id {
+          width: 100px;
+          max-width: 100px;
+        }
+
+        .cdk-column-name {
+          width: 264px;
+          max-width: 264px;
+        }
+
+        .cdk-column-category, .cdk-column-barangay, .cdk-column-encoded {
+          width: 182px;
+          max-width: 182px;
+        }
+
+        .pending-edit {
+          background-color: #8df1af;
+          color: #004718;
+          padding: 5px 2px;
+          font-size: 14px;
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .pending-delete {
+          background-color: #ff9999;
+          color: #a30000;
+          padding: 5px 2px;
+          font-size: 14px;
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .orphaned-by {
+          width: fit-content;
+          font-size: 11px;
+          padding: 2px 8px;
+          border-radius: 8px;
+          color: #fff;
+          background-color: #2a9446;
+        }
+      }
+    }
+  }
+}

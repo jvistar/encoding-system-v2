@@ -1,0 +1,46 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+
+        .content-title {
+            display: flex;
+            align-items: center;
+
+            mat-icon {
+                height: 48px;
+                width: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2a9446;
+            }
+        }
+    }
+
+    .list-container {
+        background-color: #fff;
+        height: calc(100% - 64px - 32px);
+        max-height: calc(100% - 64px - 32px - 32px);
+        margin: 32px;
+        border-radius: 6px;
+        
+        .table-container {
+          overflow-y: auto;
+          height: calc(100% - 56px);
+          max-height: calc(100% - 56px);
+          border-radius: 8px;
+    
+          table {
+            width: 100%;
+          }
+        }
+    }
+}

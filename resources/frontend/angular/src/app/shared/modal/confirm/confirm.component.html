@@ -1,0 +1,8 @@
+<div mat-dialog-title>{{dialog.title}}</div>
+<mat-dialog-content>
+    <h3>{{dialog.body}}</h3>
+    <mat-dialog-actions>
+        <button mat-raised-button color="primary" (click)="dialogBtnClick(1)">{{dialog.yesBtn}}</button>
+        <button mat-stroked-button color="primary" (click)="dialogBtnClick(0)">{{dialog.noBtn}}</button>
+    </mat-dialog-actions>
+</mat-dialog-content>

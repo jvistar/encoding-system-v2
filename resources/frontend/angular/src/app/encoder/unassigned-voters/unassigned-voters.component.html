@@ -1,0 +1,148 @@
+<mat-toolbar>
+  <div class="content-title">
+    <button mat-icon-button color="primary" matTooltip="Back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Assign Voters</h1>
+  </div>
+  <div class="search-container">
+    <mat-form-field appearance="outline" class="search-field">
+      <input matInput placeholder="Search" (keyup)="applyFilter($event)"/>
+      <mat-icon matSuffix fontSet="material-icons-round">search</mat-icon>
+    </mat-form-field>
+  </div>
+  <div class="heading-buttons">
+  </div>
+</mat-toolbar>
+
+<div class="content-container">
+  <div class="list-container">
+    <div class="unassigned-list">
+        <div class="unassigned-header">
+            <h2>List of Unassigned Voters</h2>
+            <div class="left-buttons">
+            <button type="button" mat-icon-button color="primary" matTooltip="Move to Assign" (click)="onMoveAssign()">
+                <mat-icon fontSet="material-icons-round">arrow_circle_right</mat-icon>
+            </button>
+            <button type="button" mat-icon-button color="primary" [matMenuTriggerFor]="menu" matTooltip="Filter by Brgy">
+                <mat-icon fontSet="material-icons-round">filter_list</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item (click)="filterVotersByBrgy('')">All</button>
+                @for (brgy of barangays; track brgy) {
+                    <button mat-menu-item (click)="filterVotersByBrgy(brgy.name)">{{brgy.name}}</button>
+                }
+              </mat-menu>
+            </div>
+        </div>
+        <div class="table-container">
+            <table mat-table [dataSource]="voters">
+                <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox
+                    (change)="$event ? toggleAllRows() : null"
+                    [checked]="selection.hasValue() && isAllSelected()"
+                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                    [aria-label]="checkboxLabel()"
+                    >
+                    </mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox
+                    (click)="$event.stopPropagation()"
+                    (change)="$event ? selection.toggle(row) : null"
+                    [checked]="selection.isSelected(row)"
+                    [aria-label]="checkboxLabel(row)"
+                    >
+                    </mat-checkbox>
+                </td>
+                </ng-container>
+
+                <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Voter's Name</th>
+                <td mat-cell *matCellDef="let row">{{row.lastname}}, {{row.firstname}} {{row.middle}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="brgy">
+                <th mat-header-cell *matHeaderCellDef>Brgy</th>
+                <td mat-cell *matCellDef="let row">{{row.brgyName}}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+        </div>
+    </div>
+    <div class="assignment">
+        <div class="assignment-header">
+            <h2>Assign Voters</h2>
+            <button type="button" (click)="onSaveAssignment()"
+                mat-icon-button color="primary" matTooltip="Save Voter's Assignments">
+                <mat-icon fontSet="material-icons-round">save</mat-icon>
+            </button>
+        </div>
+        <div class="dropdown-area">
+            <mat-form-field style="max-width: 260px;">
+                <mat-label>Choose Category</mat-label>
+                <mat-select (selectionChange)="onSelectCategory($event)" placeholder="Category" required="true">
+                    <mat-option value="1">Top Coordinator</mat-option>
+                    <mat-option value="2">Coordinator</mat-option>
+                    <mat-option value="3">Family Leader</mat-option>
+                    <mat-option value="4">Member</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            @if (selectedCategory == 4) {
+                <mat-form-field>
+                    <mat-label>Choose Family Leader</mat-label>
+                    <mat-select placeholder="Family Leader" required="true" (selectionChange)="onSelectHead($event)">
+                        @for (leader of filteredLeadersByBrgy; track leader) {
+                            <mat-option [value]="leader.id">{{leader.lastname}}, {{leader.firstname}} {{leader.middle ? (leader.middle + '.') : ''}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            } @else if (selectedCategory == 3){
+                <mat-form-field>
+                    <mat-label>Choose Coordinator</mat-label>
+                    <mat-select placeholder="Coordinator" required="true" (selectionChange)="onSelectHead($event)">
+                        @for (coordinator of filteredCoordinatorsByBrgy; track coordinator) {
+                            <mat-option [value]="coordinator.id">{{coordinator.lastname}}, {{coordinator.firstname}} {{coordinator.middle ? (coordinator.middle + '.') : ''}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            } @else if (selectedCategory == 2) {
+                <mat-form-field>
+                    <mat-label>Choose Top Coordinator</mat-label>
+                    <mat-select placeholder="Top Coordinator" required="true" (selectionChange)="onSelectHead($event)">
+                        @for (top of filteredTopCoordinatorsByBrgy; track top) {
+                            <mat-option [value]="top.id">{{top.lastname}}, {{top.firstname}} {{top.middle ? (top.middle + '.') : ''}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            }
+        </div>
+        <div class="assign-table-container">
+            <table mat-table [dataSource]="toBeAssignedVoters">
+
+                <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>{{assignedCategory}}</th>
+                <td mat-cell *matCellDef="let row">{{row.lastname}}, {{row.firstname}} {{row.middle}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="category">
+                <th mat-header-cell *matHeaderCellDef>Category</th>
+                <td mat-cell *matCellDef="let row">{{row.assignedCategory}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="brgy">
+                <th mat-header-cell *matHeaderCellDef>Brgy</th>
+                <td mat-cell *matCellDef="let row">{{row.brgyName}}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns2"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns2"></tr>
+            </table>
+        </div>
+      </div>
+  </div>
+</div>

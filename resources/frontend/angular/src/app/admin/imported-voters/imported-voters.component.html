@@ -1,0 +1,139 @@
+@if (spinnerSvc.isLoading$ | async) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+<mat-toolbar>
+    <div class="content-title">
+      <mat-icon fontSet="material-icons-round">import_contacts</mat-icon>
+      <h1>Imported Voters</h1>
+    </div>
+    <div>
+      <input (keyup)="applyFilter($event)" #search type="text" placeholder="Search..." class="search-input">
+    </div>
+    <div>
+      <mat-slide-toggle #slide [matTooltip]="slide.checked ? 'Hide Encoded Voters' : 'Show Encoded Voters'"
+          class="example-margin"
+          color="primary" (change)="toggleShowEncoded($event)">
+    </mat-slide-toggle>
+    </div>
+    <div style="display: flex; align-items: center;">
+      <span>
+        {{selectedBrgyName}}
+      </span>
+      <button mat-icon-button [matMenuTriggerFor]="menu" color="primary" matTooltip="Filter by Barangay">
+        <mat-icon fontSet="material-icons-round">filter_list</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onFilterByBrgy(null)">
+          <span>All</span>
+        </button>
+        @for (brgy of barangays; track brgy) {
+          <button mat-menu-item (click)="onFilterByBrgy(brgy)">
+            <span>{{brgy.name}}</span>
+          </button>
+        }
+      </mat-menu>
+    </div>
+</mat-toolbar>
+<div class="content-wrapper">
+    <div class="mat-table-container">
+        <table mat-table [dataSource]="unassignedVoters">
+            <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header disableClear>ID</th>
+                <td mat-cell *matCellDef="let row">
+                  {{
+                    row.id < 10 ? ('0000' + row.id) : 
+                    row.id < 100 ? ('000' + row.id) : 
+                    row.id < 1000 ? ('00' + row.id) : 
+                    row.id < 10000 ? ('0' + row.id) : row.id
+                  }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row">
+                    {{row.lastname}}, {{row.firstname}} {{row.middle}} 
+                    @if (row.votersId) {
+                    <div style="display: flex; gap: 3px;">
+                      <span class="lit-id">id:</span><span class="voters-id">
+                        {{
+                          row.votersId < 10 ? ('0000' + row.votersId) : 
+                          row.votersId < 100 ? ('000' + row.votersId) : 
+                          row.votersId < 1000 ? ('00' + row.votersId) : 
+                          row.votersId < 10000 ? ('0' + row.votersId) : row.votersId
+                        }}</span>
+                      <span class="lit-id">lastname:</span><span class="voters-id">{{row.vlastname }}</span>
+                      <span class="lit-id">firstname:</span><span class="voters-id">{{row.vfirstname }}</span>
+                      <span class="lit-id">middle:</span><span class="voters-id">{{row.vmiddle }}</span>
+                    </div>
+                    }
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="precinct">
+                <th mat-header-cell *matHeaderCellDef>Precinct</th>
+                <td mat-cell *matCellDef="let row">
+                    {{row.precinct}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="brgy">
+                <th mat-header-cell *matHeaderCellDef>Barangay</th>
+                <td mat-cell *matCellDef="let row">
+                    {{row.brgyName}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="address">
+                <th mat-header-cell *matHeaderCellDef>Address</th>
+                <td mat-cell *matCellDef="let row">
+                    {{row.address}}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row">
+                @if (row.assigned == 1) {
+                  <span class="status-tag">Encoded</span>
+                } @else if (row.votersId) {
+                  <span class="status-tag">Possible Match</span>
+                } @else {
+                  <span class="status-tag">Available</span>
+                }
+              </td>
+          </ng-container>
+
+            <ng-container matColumnDef="action">
+                <th mat-header-cell *matHeaderCellDef></th>
+                <td mat-cell *matCellDef="let row">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <mat-icon fontSet="material-icons-round">more_vert</mat-icon>
+                      </button>
+                      <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="openEdit(row)">
+                            <mat-icon fontSet="material-icons-round">edit</mat-icon>
+                          <span>Edit</span>
+                        </button>
+                        <button mat-menu-item (click)="onDeleteImportedVoter(row)">
+                          <mat-icon fontSet="material-icons-round">delete</mat-icon>
+                          <span>Delete</span>
+                        </button>
+                        <button mat-menu-item (click)="onSetAlreadyEncoded(row)" [disabled]="row.assigned == 1">
+                            <mat-icon fontSet="material-icons-round">add_task</mat-icon>
+                            <span>Already Encoded</span>
+                        </button>
+                      </mat-menu>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+    </div>
+
+    <mat-paginator [length]="unassignedVoters.data.length" pageSize="100" [pageSizeOptions]="[100, 300, 500, 700, 1000]"
+    aria-label="paginator"></mat-paginator>
+</div>

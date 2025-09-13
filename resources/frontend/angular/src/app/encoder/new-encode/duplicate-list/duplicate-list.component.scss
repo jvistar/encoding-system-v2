@@ -1,0 +1,43 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+
+    .duplicate-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 0.8rem;
+        max-height: 100%;
+        overflow-y: auto;
+
+        .duplicate-data {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+
+            background-color: #ebebeb;
+            padding: 12px;
+            border-radius: 6px;
+
+            .type-title {
+                text-transform: uppercase;
+                text-align: center;
+                color: #004718;
+                font-weight: 500;
+            }
+
+            .label {
+                color: #666666;
+                font-weight: 400;
+            }
+
+            .btns {
+                display: flex;
+                justify-content: end;
+                gap: 10px;
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+<div mat-dialog-title style="margin-bottom: 10px">
+    <span> My Account </span>
+  </div>
+  <mat-dialog-content style="display: flex; flex-direction: column; gap: 10px" [formGroup]="frmUser">
+    <div style="display: flex; gap: 10px">
+      <mat-form-field appearance="fill">
+        <mat-label>Firstname</mat-label>
+        <input matInput placeholder="Firstname" formControlName="firstname"  required/>
+      </mat-form-field>
+      <mat-form-field appearance="fill" style="width: 100px">
+        <mat-label>MI</mat-label>
+        <input matInput placeholder="Mi" formControlName="mi"/>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Lastname</mat-label>
+        <input matInput placeholder="Lastname" formControlName="lastname" required/>
+      </mat-form-field>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <mat-form-field appearance="fill">
+          <mat-label>Username</mat-label>
+          <input matInput placeholder="Username" formControlName="username" required/>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>User Level</mat-label>
+          <mat-select formControlName="level">
+            <mat-option value="1">Administrator</mat-option>
+            <mat-option value="2">Encoder</mat-option>
+          </mat-select>
+        </mat-form-field>
+    </div>
+    <mat-checkbox formControlName="editPassword">Edit Password</mat-checkbox>
+    @if (frmUser.get('editPassword')?.value) {
+    <div style="display: flex; gap: 10px">
+            <mat-form-field appearance="fill">
+                <mat-label>Password</mat-label>
+                <input type="password" minlength="5" matInput placeholder="Password" formControlName="password" required/>
+                <mat-hint>Min of 5 characters</mat-hint>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Retype Password</mat-label>
+                <input type="password" matInput placeholder="Retype Password" formControlName="retypePassword" required/>
+                @if (frmUser.hasError('passwordMismatch') && frmUser.touched) {
+                <mat-hint style="color: red;">
+                    Passwords do not match!
+                </mat-hint>
+                }
+            </mat-form-field>
+        </div>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions style="display: flex; justify-content: space-between;">
+    <span style="margin-left: 12px; color: red; font-size: 12px;">* fields are required.</span>
+    <div>
+      <button mat-button mat-dialog-close>CANCEL</button>
+      <button mat-raised-button color="primary" (click)="onUpdateUser()">UPDATE</button>
+    </div>
+  </mat-dialog-actions>
+  

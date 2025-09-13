@@ -1,0 +1,96 @@
+<mat-toolbar>
+    <div class="content-title">
+      <mat-icon class="dashboard-icon">dashboard</mat-icon>
+      <h1>Dashboard</h1>
+    </div>
+  </mat-toolbar>
+  
+  <div class="content-wrapper">
+    <!-- Greeting Section -->
+    <div class="greetings-area">
+      <span class="greeting">Hello, {{ user.firstname }}!</span>
+      <span class="date-today">{{ today | date: "longDate" }}</span>
+    </div>
+  
+    <!-- Carousel Section -->
+    <div class="carousel-container">
+        <button (click)="scrollLeft()" class="scroll-button left-button">&lt;</button>
+        <div class="carousel-track" #carouselTrack
+            (mouseenter)="stopAutoScroll()"
+            (mouseleave)="startAutoScroll()">
+          @for (brgy of brgyData; track brgy) {
+            <mat-card class="brgy-card">
+              <div class="brgy-name">
+                <h3 style="margin-bottom: 0;">{{ brgy.brgyname }}</h3>
+                <div style="color: #434852;">
+                  {{
+                    ((parseInt(brgy.encoded_by_user) + parseInt(brgy.encoded_by_others)) / brgy.target) * 100
+                      | number: '1.0-2'
+                  }}%
+                </div>
+              </div>
+              <div class="brgy-detail">
+                <div class="brgy-encoded">{{ brgy.encoded_by_user }}</div>
+                <div class="pop-target">
+                  <div class="brgy-target">
+                    {{ brgy.target }}
+                    <span>Target</span>
+                  </div>
+                  <div class="brgy-pop">
+                    {{ brgy.encoded_by_others }}
+                    <span>Others</span>
+                  </div>
+                </div>
+              </div>
+            </mat-card>
+          }
+        </div>
+        <button (click)="scrollRight()" class="scroll-button right-button">&gt;</button>
+      </div>
+      
+  
+    <!-- Overall Encoded Section -->
+    <div class="data-area">
+      <h3 class="title">Overall Encoded</h3>
+      <div class="actual-data-area">
+        <div class="category-data">
+          <span class="category-title">Top Coordinator</span>
+          <span class="category-value">{{ homeData.tops | number }}</span>
+        </div>
+        <div class="category-data">
+          <span class="category-title">Coordinator</span>
+          <span class="category-value">{{ homeData.coords | number }}</span>
+        </div>
+        <div class="category-data">
+          <span class="category-title">Leader</span>
+          <span class="category-value">{{ homeData.leaders | number }}</span>
+        </div>
+        <div class="category-data">
+          <span class="category-title">Member</span>
+          <span class="category-value">{{ homeData.members }}</span>
+        </div>
+      </div>
+  
+      <div class="data-date">
+        <span class="data-date-title">Start Date</span>
+        <span class="data-date-value">{{ homeData.dateFirstEncodedByUser | date: 'longDate' }}</span>
+      </div>
+    </div>
+  
+    <!-- Progress Section -->
+    <div class="progress-area">
+      <h1>Your Progress</h1>
+      <app-custom-progress-bar
+        [currentValue]="encoded"
+        [totalValue]="total"
+        color="#14AE5C"
+        style="position: relative;">
+      </app-custom-progress-bar>
+  
+      <div class="data-date">
+        <span class="data-date-title">Start Date</span>
+        <span class="data-date-value">{{ homeData.dateFirstEncoded | date: 'longDate' }}</span>
+      </div>
+    </div>
+  </div>
+  

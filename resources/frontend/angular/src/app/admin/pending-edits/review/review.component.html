@@ -1,0 +1,118 @@
+<div style="display: flex; align-items: center; justify-content: space-between;">
+    <span mat-dialog-title>Review Request Edit</span>
+    <span style="display: flex;"></span>
+    <div style="display: flex; align-items: center; width: 74px;">
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon fontSet="material-icons-round">close</mat-icon>
+        </button>
+        <span></span>
+    </div>
+</div>
+<mat-dialog-content style="display: flex; gap: 6px; height: 100%;" >
+    <div class="data" [formGroup]="frmOriginalData">
+        <h2>Original Data</h2>
+        <div style="display: flex;">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Barangay</mat-label>
+                <input readonly autocomplete="off" formControlName="brgy" matInput placeholder="Barangay">
+            </mat-form-field>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Category</mat-label>
+                <input readonly autocomplete="off" formControlName="category" matInput placeholder="Category">
+            </mat-form-field>
+            @if (origCat != 1) {
+            <mat-form-field style="width: 100%;">
+                <mat-label>{{origCat == 2 ? 'Top Coordinator' : (origCat == 3 ? 'Coordinator' : (origCat == 4 ? 'Family Leader' : (origCat == 5 ? 'Top Direct' : (origCat == 6 ? 'Coordinator Direct' : 'Member'))))}}</mat-label>
+                <input readonly autocomplete="off" formControlName="head" matInput [placeholder]="origCat == 2 ? 'Top Coordinator' : (origCat == 3 ? 'Coordinator' : (origCat == 4 ? 'Family Leader' : (origCat == 5 ? 'Top Direct' : (origCat == 6 ? 'Coordinator Direct' : 'Member'))))">
+            </mat-form-field>
+            }
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Firstname</mat-label>
+                <input readonly autocomplete="off" formControlName="firstname" matInput placeholder="Firstname">
+            </mat-form-field>
+            <mat-form-field style="width: 100%;">
+                <mat-label>Middle Name</mat-label>
+                <input readonly autocomplete="off" formControlName="middle" matInput placeholder="Middle Name">
+            </mat-form-field>
+            <mat-form-field style="width: 100%;">
+                <mat-label>Lastname</mat-label>
+                <input readonly autocomplete="off" formControlName="lastname" matInput placeholder="Lastname">
+            </mat-form-field>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Address</mat-label>
+                <input autocomplete="off" formControlName="address" matInput placeholder="Address">
+              </mat-form-field>
+            <mat-form-field style="width: 100%;">
+                <mat-label>Date of Birth</mat-label>
+                <input readonly autocomplete="off" formControlName="dob" matInput placeholder="Date of Birth">
+            </mat-form-field>
+            <mat-form-field style="width: 100%;">
+                <mat-label>Precinct #</mat-label>
+                <input readonly autocomplete="off" formControlName="precinct" matInput placeholder="Precinct #">
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="data" [formGroup]="frmRequestEdit">
+        <h2>Update Data</h2>
+        <div style="display: flex;">
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('brgy')">
+                <mat-label>Barangay</mat-label>
+                <input readonly autocomplete="off"         
+                formControlName="brgy" matInput placeholder="Barangay">
+            </mat-form-field>
+        </div>
+        <div style="display: flex;flex-direction: column;">
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('category')">
+                <mat-label>Category</mat-label>
+                <input readonly autocomplete="off" 
+                formControlName="category" matInput placeholder="Category">
+            </mat-form-field>
+            @if (origCat != 1) {
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('head')">
+                <mat-label>{{origCat == 2 ? 'Top Coordinator' : (origCat == 3 ? 'Coordinator' : (origCat == 4 ? 'Family Leader' : (origCat == 5 ? 'Top Direct' : (origCat == 6 ? 'Coordinator Direct' : 'Member'))))}}</mat-label>
+                <input readonly autocomplete="off" 
+                formControlName="head" matInput [placeholder]="origCat == 2 ? 'Top Coordinator' : (origCat == 3 ? 'Coordinator' : (origCat == 4 ? 'Family Leader' : (origCat == 5 ? 'Top Direct' : (origCat == 6 ? 'Coordinator Direct' : 'Member'))))">
+            </mat-form-field>
+            }
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('firstname')">
+                <mat-label>Firstname</mat-label>
+                <input readonly autocomplete="off" 
+                formControlName="firstname" matInput placeholder="Firstname">
+            </mat-form-field>
+            <mat-form-field style="width: 100%" [class.changed-field]="changedFields.has('middle')">
+                <mat-label>Middle Name</mat-label>
+                <input readonly autocomplete="off" formControlName="middle" matInput placeholder="Middle Name">
+            </mat-form-field>
+            <mat-form-field style="width: 100%;" class="custom-form-field" [class.changed-field]="changedFields.has('lastname')">
+                <mat-label>Lastname</mat-label>
+                <input readonly autocomplete="off" formControlName="lastname" matInput placeholder="Lastname">
+            </mat-form-field>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('address')">
+                <mat-label>Address</mat-label>
+                <input autocomplete="off" formControlName="address" matInput placeholder="Address">
+              </mat-form-field>
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('dob')">
+                <mat-label>Date of Birth</mat-label>
+                <input readonly autocomplete="off" formControlName="dob" matInput placeholder="Date of Birth">
+            </mat-form-field>
+            <mat-form-field style="width: 100%;" [class.changed-field]="changedFields.has('precinct')">
+                <mat-label>Precinct #</mat-label>
+                <input readonly autocomplete="off" formControlName="precinct" matInput placeholder="Precinct #">
+            </mat-form-field>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions style="display: flex; gap: 12px; align-items: center; justify-content: end; margin-right: 24px;">
+    <button mat-stroked-button color="warn" (click)="onConfirmOrDeny(false)">DENY REQUEST</button>
+    <button mat-raised-button color="primary" (click)="onConfirmOrDeny(true)">CONFIRM REQUEST</button>
+</mat-dialog-actions>

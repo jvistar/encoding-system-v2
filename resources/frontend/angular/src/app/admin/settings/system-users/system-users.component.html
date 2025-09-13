@@ -1,0 +1,38 @@
+<div class="list-container">
+    <div class="table-container">
+      <table mat-table [dataSource]="users">
+  
+        <ng-container matColumnDef="user">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header disableClear>Name</th>
+          <td mat-cell *matCellDef="let row">{{row.firstname}} {{row.mi ? row.mi : ''}} {{row.lastname}}</td>
+        </ng-container>
+  
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header disableClear>Username</th>
+          <td mat-cell *matCellDef="let row">{{row.username}}</td>
+        </ng-container>
+  
+        <ng-container matColumnDef="level">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header disableClear>User Level</th>
+          <td mat-cell *matCellDef="let row">{{row.level == 1 ? 'Administrator' : (row.level == 2 ? 'Encoder' : 'Super User')}}</td>
+        </ng-container>
+  
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <div style="display: flex">
+              <button mat-icon-button aria-label="edit" matTooltip="Edit" matTooltipPosition="left" (click)="editUser(row)">
+                <mat-icon fontSet="material-icons-round">edit</mat-icon>
+              </button>
+              <button mat-icon-button aria-label="delete" matTooltip="Reset Password" matTooltipPosition="right" (click)="confirmResetPassword(row)">
+                <mat-icon fontSet="material-icons-round">lock_reset</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+  
+        <tr mat-header-row *matHeaderRowDef="displayedColumns sticky: true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>

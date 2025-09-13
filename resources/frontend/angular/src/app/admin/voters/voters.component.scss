@@ -1,0 +1,132 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+    width: 100%;
+
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+
+        .content-title {
+            display: flex;
+            align-items: center;
+
+            mat-icon {
+                height: 48px;
+                width: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2a9446;
+            }
+        }
+    }
+
+    .list-container {
+        background-color: #fff;
+        margin: 32px;
+        height: 100%;//calc(100% - 64px - 32px);
+        max-height: calc(100% - 64px - 32px - 32px);
+        border-radius: 6px;
+        position: relative;
+
+        .label {
+            color: #2a9446;
+        }
+
+        .value {
+            color: #004718;
+            font-weight: 500;
+        }
+
+        .tree-container {
+            overflow: auto;
+            height: calc(100% - 64px - 12px);
+            border-radius: 8px;
+
+            .category {
+                background-color: #135c01;
+                color: #FFF;
+                font-size: 7pt;
+                padding: 4px 8px;
+                margin-left: 4px;
+                border-radius: 6px;
+            }
+
+            .names {
+                font-size: 12pt;
+                margin-right: 12px;
+            }
+
+            .no-data {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: 100%;
+                justify-content: center;
+                color: #383e49;
+
+                mat-icon {
+                    height: 64px;
+                    width: 64px;
+                    font-size: 64px;
+                }
+            }
+        }
+    }
+
+    .tree-container-no-data {
+        height: calc(100% - 64px - 12px);
+        position: absolute;
+    }
+
+    ::ng-deep .mat-tree-node {
+       // margin-left: 32px;
+        width: 400px;
+
+        .mat-tree-node {
+            margin-left: 32px;
+        }
+    }
+
+    ::ng-deep .mat-nested-tree-node {
+        display: block;
+        //margin-left: 32px; // Adjust this value to control indentation
+        width: 400px;
+        //max-width: fit-content;
+
+        .mat-nested-tree-node {
+            margin-left: 32px;
+        }
+
+        .mat-tree-node {
+            margin-left: 32px;
+        }
+    }
+
+    mat-tree {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 32px;
+    }
+
+}
+
+.top {
+    background-color:  #22770d !important;
+  }
+  
+.coordinator {
+background-color: #a08304 !important;
+}
+
+.leader {
+background-color: #0341b3 !important;
+}
+
+  

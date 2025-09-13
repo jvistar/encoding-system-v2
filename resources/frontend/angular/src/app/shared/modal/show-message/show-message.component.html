@@ -1,0 +1,15 @@
+<mat-dialog-content>
+    <h1>{{dialog.title}}</h1>
+    <h3>{{dialog.body}}</h3>
+    <div class="list-container">
+    @for (voter of dialog.data; track voter) {
+        <div class="info-container">
+            <h4>{{voter.firstname}} {{voter.lastname}}</h4>
+        </div>
+    }
+    </div>
+    <mat-dialog-actions>
+        <button mat-raised-button color="primary" (click)="affirmative(1)">{{dialog.yesBtn}}</button>
+        <button mat-stroked-button color="primary" (click)="negative(0)" [hidden]="dialog.hiddenNoBtn">{{dialog.noBtn}}</button>
+    </mat-dialog-actions>
+</mat-dialog-content>

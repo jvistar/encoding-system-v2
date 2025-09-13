@@ -1,0 +1,111 @@
+@if (spinnerSvc.isLoading$ | async) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+<mat-toolbar>
+  <div class="content-title">
+    <mat-icon class="icon" fontSet="material-icons-round">description</mat-icon>
+    <h1>Attendance</h1>
+  </div>
+  <div class="heading-buttons">
+    <button mat-icon-button color="primary" (click)="onPrintPreview()">
+        <mat-icon class="icon" fontSet="material-icons-round">print</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="list-container">
+    <div class="input-area" [formGroup]="frm">
+        <mat-form-field>
+            <mat-label>Choose a Barangay</mat-label>
+            <mat-select (selectionChange)="onSelectBrgy($event)">
+              @for (brgy of barangays; track brgy) {
+                <mat-option [value]="brgy.id">{{brgy.name}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Choose a Category</mat-label>
+            <mat-select #main (selectionChange)="onSelectCategory($event)">
+              @for (category of categories; track category) {
+                <mat-option [value]="category.id">{{category.name}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if ((selectCatId == 1 || selectCatId == 2)) {
+            <mat-form-field>
+              <mat-label>Choosee {{main.value == 1 ? 'Top Coordinator' : main.value == 2 ? 'Coordinator' : 'Leader'}}</mat-label>
+              <mat-select formControlName="voter" (selectionChange)="onSelectVoter($event)">
+                <!-- <mat-option value="0">None</mat-option> -->
+                <mat-option value="A">All</mat-option>
+                @for (voter of voterByBrgy; track voter){
+                  <mat-option [value]="voter.id">
+                    {{voter.lastname}}, {{voter.firstname}} {{voter.middle}}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+           }
+          @if ((selectCatId == 1 || selectCatId == 2) && (frm.get('voter')?.value != '0' && frm.get('voter')?.value != 'A')) {
+            <mat-form-field>
+              <mat-label>Choose a Category</mat-label>
+              <mat-select #sub formControlName="subCtrl">
+                <!-- <mat-option [value]="0">None</mat-option> -->
+                @for (category of categories; track category) {
+                  <mat-option [value]="category.id" [disabled]="(category.id == 1 && main.value == 1) || ((category.id == 1 || category.id == 2) && main.value == 2) || ((category.id == 1 || category.id == 2 || category.id == 3) && main.value == 3)">{{category.name}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+          <button mat-stroked-button color="primary" (click)="onGenerateAttendance()">GENERATE</button>
+  </div>
+  <div class="table-container" #printArea>
+    <table mat-table [dataSource]="dataSource" class="main-table">
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef> 
+          @if (ctrl['voter'].value == '0' || ctrl['voter'].value == 'A') {
+            {{ 
+              (selectCatId != 0 && (ctrl['voter'].value == '0' || ctrl['voter'].value == 'A')) ?
+                (categories[selectCatId-1].name + 's') : 'Category'
+            }} 
+          } @else {
+            {{ 
+              (ctrl['subCtrl'].value == 2 ? 'Coordinators' : 'Family Leaders')
+            }} 
+          }
+        </th>
+        <td mat-cell *matCellDef="let element; let i = index"> 
+            {{i+1}}. {{element.lastname}}, {{element.firstname}} {{element.middle}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="birth">
+        <th mat-header-cell *matHeaderCellDef style="text-align: center;"> Date of Birth </th>
+        <td mat-cell *matCellDef="let element"> 
+          {{element.dob | date: 'mediumDate'}}
+        </td>
+      </ng-container>
+      
+      <ng-container matColumnDef="contact">
+        <th mat-header-cell *matHeaderCellDef style="text-align: center;">Contact #</th>
+        <td mat-cell *matCellDef="let element"> 
+          
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="precinct">
+        <th mat-header-cell *matHeaderCellDef style="text-align: center;">Precinct No.</th>
+        <td mat-cell *matCellDef="let element"> 
+          {{element.precinct}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="signature">
+        <th mat-header-cell *matHeaderCellDef style="text-align: center;">Signature</th>
+        <td mat-cell *matCellDef="let element"> 
+          
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns sticky: true;"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

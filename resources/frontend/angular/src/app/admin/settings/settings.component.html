@@ -1,0 +1,51 @@
+@if (spinnerSvc.isLoading$ | async) {
+  <div class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+}
+<mat-toolbar>
+    <div class="content-title">
+        <mat-icon>settings</mat-icon>
+        <h1>Settings</h1>
+    </div>
+    <div class="heading-buttons">
+      @if (matTab() == 0) {
+        <a mat-icon-button color="primary" matTooltip="Add New Barangay" (click)="newBrgy()">
+          <mat-icon fontSet="material-icons-round">add</mat-icon>
+        </a>
+      }
+      @if (matTab() == 1) {
+        <a mat-icon-button color="primary" matTooltip="Add New User" (click)="newUser()">
+          <mat-icon fontSet="material-icons-round">add</mat-icon>
+        </a>
+      }
+      @if (matTab() == 2 && matTab() < 3) {
+        <a mat-icon-button color="primary" matTooltip="Save Voters" (click)="onSaveImportClick()">
+          <mat-icon fontSet="material-icons-round">save</mat-icon>
+        </a>
+        <a mat-icon-button color="primary" matTooltip="Import File" (click)="import.click()">
+          <mat-icon fontSet="material-icons-round">import_contacts</mat-icon>
+        </a>
+      }
+      <input type="file" #import (change)="onFileChange($event)" accept=".csv, .xlsx" style="display: none;"/>
+    </div>
+  </mat-toolbar>
+
+  <div class="content-container">
+    <mat-tab-group (selectedTabChange)="onTabChange($event)" style="max-height: 100%;">
+        <mat-tab label="Barangay Management" class="mattab">
+          <app-barangay></app-barangay>
+      </mat-tab>
+        <mat-tab label="User Management" class="mattab">
+            <app-system-users></app-system-users>
+        </mat-tab>
+        <mat-tab label="Data Management">
+            <app-import-voters [dataChild]="data"></app-import-voters>
+        </mat-tab>
+        <mat-tab label="System Logs" class="mattab">
+          <ng-template matTabContent>
+            <app-system-logs></app-system-logs>
+          </ng-template>
+        </mat-tab>
+      </mat-tab-group>
+  </div>

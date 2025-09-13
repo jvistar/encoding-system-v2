@@ -1,0 +1,93 @@
+:host {
+  display: flex;
+  flex: 1 1 0;
+  height: 100%;
+  flex-direction: column;
+
+  mat-toolbar {
+    display: flex;
+    flex-direction: row;
+    background-color: #fff;
+    justify-content: space-between;
+
+    .content-title {
+      display: flex;
+      align-items: center;
+    }
+  }
+  .search-field {
+    height: 56px;
+    width: 424px;
+    outline: none;
+  }
+
+  .content-container {
+    background-color: #fff;
+    height: calc(100% - 64px - 32px);
+    max-height: calc(100% - 64px - 32px - 32px);
+    margin: 32px;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .list-container {
+    display: flex;
+    height: 100%;
+    max-height: 100%;
+    gap: 32px;
+  }
+
+  .unassigned-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100%;
+
+    .unassigned-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h2 {
+        margin-bottom: 0px;
+      }
+    }
+
+    .table-container {
+      overflow-y: auto;
+      height: 100%;
+      max-height: 100%;
+    }
+
+    mat-table {
+      width: 100%;
+      .mat-column-select {
+          width: 40px;
+      }
+    }
+  }
+
+  .assignment {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .assignment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h2 {
+        margin-bottom: 0px;
+      }
+    }
+
+    .dropdown-area {
+      display: flex;
+      flex-direction: row;
+      gap: 32px;
+    }
+
+    
+  }
+}

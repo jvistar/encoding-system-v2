@@ -1,0 +1,23 @@
+:host {
+    display: flex;
+    width: 564px;
+    
+    mat-dialog-content {
+        display: flex;
+        flex-direction: column;
+
+        .list-container {
+            display: flex;
+            flex-direction: column;
+
+            .info-container {
+                display: flex;
+            }
+        }
+
+        mat-dialog-actions {
+            display: flex;
+            justify-content: end;
+        }
+    }
+}

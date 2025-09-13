@@ -1,0 +1,464 @@
+<mat-drawer-container class="drawer">
+  <mat-drawer-content class="drawer-content">
+    <mat-toolbar>
+      <div class="content-title">
+        <button
+          mat-icon-button
+          color="primary"
+          matTooltip="Back"
+          (click)="back()"
+        >
+          <mat-icon fontSet="material-icons-round">arrow_back</mat-icon>
+        </button>
+        <h1>Encode</h1>
+      </div>
+      <button mat-icon-button color="primary"
+        matTooltip="Show duplicate entry" (click)="drawer.toggle()">
+        <mat-icon fontSet="material-icons-round" [matBadge]="duplicate" [matBadgeHidden]="!duplicate" matBadgePosition="after" matBadgeColor="warn" matBadgeSize="small">people_alt</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <div class="content" style="height: calc(100% - 192px);">
+      <form class="input-area" [formGroup]="frmVoter" style="overflow-y: auto;">
+        <h2>Personal Information</h2>
+        <mat-checkbox #particular formControlName="guardian" (change)="onGuardianSelect($event)">Not regular barangay</mat-checkbox>
+        <mat-form-field>
+          <mat-select
+            placeholder="Barangay"
+            formControlName="brgy"
+            required="true"
+            (selectionChange)="onBarangayChange($event)"
+          >
+            @for (brgy of barangays; track brgy) {
+            <mat-option 
+             [value]="brgy.id"
+             [disabled]="particular.checked && brgy.particular == 0">{{ brgy.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Choose Category</mat-label>
+          <mat-select
+            placeholder="Category"
+            formControlName="category"
+            required="true"
+            (selectionChange)="onCategoryChange($event)"
+          >
+          @for (category of categories; track category) {
+            <mat-optgroup [label]="category.name">
+              @for (sub of category.sub; track sub) {
+                <mat-option [value]="sub.id">{{sub.name}}</mat-option>
+              }
+            </mat-optgroup>
+          }
+          </mat-select>
+        </mat-form-field>
+        
+
+
+       @if (selectedCatId == 2 || selectedCatId == 5) {
+        <mat-form-field>
+          <mat-label>Choose Top Coordinator</mat-label>
+          <mat-select
+            placeholder="Top Coordinator"
+            formControlName="head"
+            required="true"
+            (selectionChange)="onHeadChange($event)"
+          >
+            @for (top of filteredTopCoordinatorsByBrgy; track top) {
+            <mat-option [value]="top.id"
+              >{{ top.lastname }}, {{ top.firstname }}
+              {{ top.middle ? top.middle + "." : "" }}</mat-option
+            >
+            }
+          </mat-select>
+        </mat-form-field>
+        } @else if (selectedCatId == 3 || selectedCatId == 6) {
+
+          @if (selectedCatId == 3) {
+            <mat-radio-group [formControl]="ctrlOptions">
+              <mat-radio-button value="1">Coordinator</mat-radio-button>
+              <mat-radio-button value="2">Top Direct</mat-radio-button>
+              <mat-radio-button value="3">Coordinator Direct</mat-radio-button>
+            </mat-radio-group>
+          } @else {
+            <mat-form-field class="leader">
+              <mat-label>Choose Coordinator</mat-label>
+              <input
+                type="text"
+                matInput
+                formControlName="head"
+                placeholder="Leader"
+                [matAutocomplete]="leaders"
+                autocomplete="off"
+                (selectionchange)="onHeadChange($event)"
+              />
+              <mat-autocomplete
+                #leaders="matAutocomplete"
+                [displayWith]="displayCoordinatorFn"
+              >
+                @for (coordinator of filteredSearchedCoordinators | async; track coordinator) {
+                <mat-option [value]="coordinator">
+                  {{ coordinator.lastname }},
+                  {{ coordinator.firstname }} 
+                  {{ coordinator.middle != null ? coordinator.middle + "." : " " }}</mat-option
+                >
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+          }
+        } @else if (selectedCatId == 4) {
+
+          <!-- <mat-radio-group [formControl]="ctrlOptions2">
+            <mat-radio-button value="1">Family Leader</mat-radio-button>
+            <mat-radio-button value="2">Top Direct</mat-radio-button>
+            <mat-radio-button value="3">Coordinator Direct</mat-radio-button>
+          </mat-radio-group> -->
+          <mat-form-field class="leader">
+            <mat-label>Choose Family Leader</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Coordinator"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayFamilyLeadersFn"
+            >
+              @for (leader of filteredSearchedLeaders | async; track leader) {
+              <mat-option [value]="leader">
+                {{ leader.lastname }},
+                {{ leader.firstname }} 
+                {{ leader.middle != null ? leader.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        }
+
+        @if (ctrlOptions.value == 1 && selectedCatId == 3) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Coordinator</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Leader"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayCoordinatorFn"
+            >
+              @for (coordinator of filteredSearchedCoordinators | async; track coordinator) {
+              <mat-option [value]="coordinator">
+                {{ coordinator.lastname }},
+                {{ coordinator.firstname }} 
+                {{ coordinator.middle != null ? coordinator.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (ctrlOptions.value == 2 && selectedCatId == 3) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Top Direct</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Leader"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayTopDirectsFn"
+            >
+              @for (topDirect of filteredSearchedTopDirects | async; track topDirect) {
+              <mat-option [value]="topDirect">
+                {{ topDirect.lastname }},
+                {{ topDirect.firstname }} 
+                {{ topDirect.middle != null ? topDirect.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (ctrlOptions.value == 3 && selectedCatId == 3) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Coordinator Direct</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Leader"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayCoorDirectsFn"
+            >
+              @for (coorDirect of filteredSearchedCoorDirects | async; track coorDirect) {
+              <mat-option [value]="coorDirect">
+                {{ coorDirect.lastname }},
+                {{ coorDirect.firstname }} 
+                {{ coorDirect.middle != null ? coorDirect.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } 
+        
+        <!-- @if (ctrlOptions2.value == 1 && selectedCatId == 4) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Family Leader</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Coordinator"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayFamilyLeadersFn"
+            >
+              @for (leader of filteredSearchedLeaders | async; track leader) {
+              <mat-option [value]="leader">
+                {{ leader.lastname }},
+                {{ leader.firstname }} 
+                {{ leader.middle != null ? leader.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (ctrlOptions2.value == 2 && selectedCatId == 4) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Top Direct</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Leader"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayTopDirectsFn"
+            >
+              @for (topDirect of filteredSearchedTopDirects | async; track topDirect) {
+              <mat-option [value]="topDirect">
+                {{ topDirect.lastname }},
+                {{ topDirect.firstname }} 
+                {{ topDirect.middle != null ? topDirect.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (ctrlOptions2.value == 3 && selectedCatId == 4) {
+          <mat-form-field class="leader">
+            <mat-label>Choose Coordinator Direct</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              placeholder="Leader"
+              [matAutocomplete]="leaders"
+              autocomplete="off"
+              (selectionchange)="onHeadChange($event)"
+            />
+            <mat-autocomplete
+              #leaders="matAutocomplete"
+              [displayWith]="displayCoorDirectsFn"
+            >
+              @for (coorDirect of filteredSearchedCoorDirects | async; track coorDirect) {
+              <mat-option [value]="coorDirect">
+                {{ coorDirect.lastname }},
+                {{ coorDirect.firstname }} 
+                {{ coorDirect.middle != null ? coorDirect.middle + "." : " " }}</mat-option
+              >
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } -->
+
+
+        <mat-checkbox formControlName="comelec" (change)="onCheckBoxChange($event)">Search through COMELEC records</mat-checkbox>
+        @if (frmVoter.get('comelec')?.value) {
+        <div style="display: flex; flex-direction: column; height: 100%;">
+          <mat-form-field appearance="outline">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput placeholder="Search Imported Voters" autocomplete="off" formControlName="votersName">
+          </mat-form-field>
+          <table mat-table style="min-height: 100%; overflow-y: auto;" [dataSource]="(filteredVoters$ | async)!">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let row">
+                {{row.lastname}}, {{row.firstname}} {{row.middle}}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="action">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row">
+                <button mat-icon-button (click)="onAdd(row)">
+                  <mat-icon fontSet="material-icons-round">add</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns2 sticky: true;"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns2"></tr>
+          </table>
+        </div>
+
+        } @else {
+        <div class="fn-mi">
+          <mat-form-field>
+            <mat-label>Firstname</mat-label>
+            <input
+              formControlName="firstname"
+              matInput
+              required="true"
+              placeholder="Firstname"
+              autocomplete="off"
+            />
+          </mat-form-field>
+          <mat-form-field class="mi">
+            <mat-label>Middle Name</mat-label>
+            <input
+              matInput
+              type="text"
+              formControlName="middle"
+              placeholder="MI"
+              autocomplete="off"
+            />
+          </mat-form-field>
+        </div>
+        <mat-form-field>
+          <mat-label>Lastname</mat-label>
+          <input
+            formControlName="lastname"
+            matInput
+            type="text"
+            required="true"
+            placeholder="Lastname"
+            autocomplete="off"
+          />
+        </mat-form-field>
+      
+
+          <mat-form-field class="address">
+            <mat-label>Address</mat-label>
+          <input
+            formControlName="address"
+            matInput
+            type="text"
+            placeholder="Address"
+            autocomplete="off"
+          />
+          </mat-form-field>
+          <div style="display: flex; gap: 10px;">
+            <mat-form-field class="dob">
+              <mat-label>Date of Birth</mat-label>
+              <input matInput [matDatepicker]="dob" formControlName="dob" (dateChange)="onDateChange($event)">
+              <mat-datepicker-toggle matIconSuffix [for]="dob"></mat-datepicker-toggle>
+              <mat-datepicker #dob ></mat-datepicker>
+            </mat-form-field>
+          <mat-form-field class="precinct">
+            <mat-label>Precinct #</mat-label>
+            <input
+              formControlName="precinct"
+              matInput
+              type="text"
+              required="true"
+              placeholder="Precinct #"
+              autocomplete="off"
+            />
+          </mat-form-field>
+        </div>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="onAdd(null)"
+          [disabled]="!frmVoter.valid"
+        >
+          Add
+        </button>
+      }
+      </form>
+      <div class="list-container">
+        <div class="heading">
+          <h2>Voter's Assignment</h2>
+          <button
+            mat-icon-button
+            matTooltip="Save Voter's Assignment"
+            (click)="onSaveAssignment()"
+          >
+            <mat-icon fontSet="material-icons-round" color="primary"
+              >save</mat-icon
+            >
+          </button>
+        </div>
+        <table mat-table [dataSource]="voters">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.lastname }}, {{ row.firstname }} {{ row.middle }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>Category</th>
+            <td mat-cell *matCellDef="let row">
+              {{ categoryMapping[row.category.toString()] }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="brgy">
+            <th mat-header-cell *matHeaderCellDef>Brgy</th>
+            <td mat-cell *matCellDef="let row">
+              {{ getBarangayName(row.brgy) }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="address">
+            <th mat-header-cell *matHeaderCellDef>Address</th>
+            <td mat-cell *matCellDef="let row">{{ row.address }}</td>
+          </ng-container>
+          <ng-container matColumnDef="precinct">
+            <th mat-header-cell *matHeaderCellDef>Precinct #</th>
+            <td mat-cell *matCellDef="let row">{{ row.precinct }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button (click)="removeVoter(row)">
+                <mat-icon fontSet="material-icons-round">delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </div>
+  </mat-drawer-content>
+
+  <mat-drawer mode="over" position="end" #drawer class="right-drawer">
+    <app-duplicate-list [dataChild]="duplicateData" (notifyParent)="notifFromDupComp($event)"></app-duplicate-list>
+  </mat-drawer>
+
+</mat-drawer-container>

@@ -1,0 +1,274 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+    
+    overflow-y: auto;
+    position: relative;
+    margin-top: 64px;
+
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+        position: fixed;
+        top: 0; 
+        width: 100%; 
+        z-index: 10;
+
+        .content-title {
+            display: flex;
+            align-items: center;
+
+            .dashboard-icon {
+                height: 48px;
+                width: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2a9446;
+            }
+        }
+    }
+
+    .content-wrapper {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin: 32px;
+        gap: 32px;
+
+        .greetings-area {
+            display: flex;
+            flex-direction: column;
+            color: #383e49;
+
+            .greeting {
+                font-size: 46px;
+                line-height: 46px;
+                margin-bottom: 12px;
+                color: #004718;
+            }
+
+            .date-today {
+                font-size: 18px;
+                margin-left: 2px;
+            }
+        }
+
+        .data-area {
+            box-sizing: border-box;
+            background-color: #FFF;
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+
+            .actual-data-area {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 64px;
+
+                .category-data {
+                    display: flex;
+                    flex-direction: column;
+                    height: 64px;
+                    width: 128px;
+                    justify-content: center;
+
+                    .category-title {
+                        color: #2a9446;
+                        font-weight: 300;
+                    }
+
+                    .category-value {
+                        color: #004718;
+                        font-size: 64px;
+                        line-height: 64px;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .data-date {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+
+                .data-date-title {
+                    color: #383e49;
+                }
+
+                .data-date-value {
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .progress-area {
+            background-color: #FFF;
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+
+            .data-date {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+
+                .data-date-title {
+                    color: #383e49;
+                }
+
+                .data-date-value {
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+
+    ::ng-deep .mat-progress-bar-buffer {
+        height: 10px;
+    }
+}
+
+/* ✅ Carousel & Card Styles Fixed and Clean */
+.carousel-container {
+    width: 100%;
+    min-height: 182px; /* A bit more than the card height */
+    position: relative;
+    overflow: hidden;
+
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE/Edge */
+}
+
+.brgy-card {
+    flex: 0 0 auto;
+    width: 264px;
+    height: 182px; /* Explicit height for consistency */
+    margin: 0 10px;
+    background: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* ✅ Center content vertically */
+    
+    padding: 16px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.brgy-card:hover {
+    transform: scale(1.05);
+}
+
+.brgy-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.brgy-detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    .brgy-encoded {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 52px;
+        color: #004718;
+        font-weight: 500;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .pop-target {
+        display: flex;
+        color: #2a9446;
+        font-weight: 300;
+        font-size: 22px;
+        gap: 5px;
+        width: 100%;
+
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+
+        .brgy-target {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 5px;
+
+            span {
+                font-size: 14px;
+            }
+        }
+
+        .brgy-pop {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: flex-end;
+            gap: 5px;
+
+            span {
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+.scroll-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .left-button {
+    left: 10px;
+  }
+  
+  .right-button {
+    right: 10px;
+  }
+  
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}

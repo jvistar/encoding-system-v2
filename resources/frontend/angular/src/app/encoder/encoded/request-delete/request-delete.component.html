@@ -1,0 +1,13 @@
+<div style="display: flex; align-items: center;">
+    <span mat-dialog-title>Request Delete</span>
+</div>
+<mat-dialog-content [formGroup]="frmReason">
+    <mat-form-field style="width: 100%;">
+        <mat-label>Enter your reason</mat-label>
+        <input formControlName="reason" matInput placeholder="Reason to delete" required autocomplete="off">
+      </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions style="display: flex; justify-content: flex-end;">
+    <button mat-stroked-button mat-dialog-close>CANCEL</button>
+    <button mat-raised-button color="primary" (click)="onSendRequest()">SEND REQUEST</button>
+</mat-dialog-actions>

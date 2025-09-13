@@ -1,0 +1,17 @@
+<div style="display: flex; align-items: center; justify-content: space-between;">
+    <span mat-dialog-title>Review Deletion Request</span>
+    <span style="display: flex;"></span>
+    <div style="display: flex; align-items: center; width: 74px;">
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon fontSet="material-icons-round">close</mat-icon>
+        </button>
+        <span></span>
+    </div>
+</div>
+<mat-dialog-content>
+    <h3>Reason: {{data.body}}</h3>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-stroked-button color="warn" (click)="onDelete(false)">DENY REQUEST</button>
+    <button mat-raised-button color="primary" (click)="onDelete(true)">CONFIRM REQUEST</button>
+</mat-dialog-actions>

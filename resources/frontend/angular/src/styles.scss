@@ -1,0 +1,118 @@
+@use "@angular/material" as mat;
+@import 'material-icons/iconfont/material-icons.css';
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+body.loading {
+  cursor: wait;
+}
+
+.active-link {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  color: #000 !important;
+}
+
+.legend {
+  font-size: 10px;
+  vertical-align: super;
+  font-weight: 500;
+  color: #004718;
+}
+
+mat-toolbar {
+  min-height: 64px;
+}
+
+$custom-primary-palette: (
+  50: #e4f1e7,
+  100: #beddc4,
+  200: #95c79f,
+  300: #6bb27a,
+  400: #4ca360,
+  500: #2a9446,
+  600: #23873d,
+  700: #197633,
+  800: #0f6529,
+  900: #004718,
+  contrast: (
+    50: #383e49,
+    100: #383e49,
+    200: #383e49,
+    300: #fff,
+    400: #fff,
+    500: #fff,
+    600: #fff,
+  ),
+);
+
+$custom-primary: mat.define-palette($custom-primary-palette);
+$custom-accent: mat.define-palette(mat.$green-palette, A200, A100, A400);
+$custom-warn: mat.define-palette(mat.$red-palette);
+
+$custom-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $custom-primary,
+      accent: $custom-accent,
+      warn: $custom-warn,
+    ),
+  )
+);
+
+.spinner-container {
+  position: absolute;
+    height: 100%;
+    width: calc(100% - 292px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #64666861;
+    z-index: 999;
+}
+
+
+@include mat.all-component-themes($custom-theme);
+
+.search-input {
+  width: 500px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none; /* Remove default focus outline */
+  transition: box-shadow 0.3s ease; /* Smooth transition for shadow */
+}
+
+.search-input:hover,
+.search-input:focus {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Shadow on hover/focus */
+}
+
+//tree view
+.names {
+  font-size: 12pt;
+  margin-right: 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  line-height: 13px;
+}
+
+.voters-id {
+font-size: 11px;
+letter-spacing: 1px;
+color: #22770d;
+font-weight: 500;
+}
+
+.lit-id {
+font-size: 9px;
+color: #878484;
+letter-spacing: 0.5px;
+font-weight: 500;
+}

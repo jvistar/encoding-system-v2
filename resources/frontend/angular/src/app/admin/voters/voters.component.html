@@ -1,0 +1,285 @@
+@if (spinnerSvc.isLoading$ | async) {
+  <div class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+}
+<mat-toolbar>
+  <div class="content-title">
+    <mat-icon fontSet="material-icons-round">groups</mat-icon>
+    <h1>Voters</h1>
+  </div>
+  <div class="heading-buttons">
+    @if (viewType === 'tree') {
+    <a
+      mat-icon-button
+      color="primary"
+      matTooltip="Table View"
+      (click)="toogleView('table')"
+    >
+      <mat-icon fontSet="material-icons-round">table_rows</mat-icon>
+    </a>
+    } @else {
+    <a
+      mat-icon-button
+      color="primary"
+      matTooltip="Tree View"
+      (click)="toogleView('tree')"
+    >
+      <mat-icon fontSet="material-icons-round">account_tree</mat-icon>
+    </a>
+    }
+
+    @if (dataSource.data.length > 0 || tableDataSource.data.length > 0) {
+    <button
+      mat-icon-button
+      color="primary"
+      matTooltip="Export to Excel"
+      (click)="export()"
+    >
+      <mat-icon fontSet="material-icons-round">upload_file</mat-icon>
+    </button>
+    }
+  </div>
+</mat-toolbar>
+
+<div class="list-container" #printArea>
+  <div
+    style="
+      height: 64px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    "
+  >
+    <mat-form-field style="position: relative; top: 10px; width: 282px">
+      <mat-label>Choose Barangay</mat-label>
+      <mat-select
+        [(ngModel)]="selectedBrgyId"
+        (selectionChange)="onBarangayChange($event)"
+      >
+        @for (brgy of barangays; track brgy) {
+        <mat-option [value]="brgy.id">{{ brgy.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (isLoading) {
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="40"
+    ></mat-progress-spinner>
+    }
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          min-width: 150px;
+          justify-content: space-between;
+        "
+      >
+        <span class="label">Top Coordinators:</span>
+        <span class="value">{{ categoryCounts.topCoordinators }}</span>
+      </div>
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          min-width: 150px;
+          justify-content: space-between;
+        "
+      >
+        <span class="label">Coordinators:</span>
+        <span class="value">{{ categoryCounts.coordinators }}</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          min-width: 150px;
+          justify-content: space-between;
+        "
+      >
+        <span class="label">Family Leaders:</span>
+        <span class="value">{{ categoryCounts.familyLeaders }}</span>
+      </div>
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          min-width: 150px;
+          justify-content: space-between;
+        "
+      >
+        <span class="label">Members:</span>
+        <span class="value">{{ categoryCounts.members }}</span>
+      </div>
+    </div>
+  </div>
+  @if (viewType === 'tree') {
+  <div class="tree-container">
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+      <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild">
+        <div class="mat-tree-node">
+          <button mat-icon-button matTreeNodeToggle>
+            <mat-icon>
+              {{
+                treeControl.isExpanded(node) ? "expand_more" : "chevron_right"
+              }}
+            </mat-icon>
+          </button>
+          <div class="names">
+            <div class="id-holder">
+              <span class="lit-id">id:</span>
+              <span class="voters-id">
+                {{
+                  node.id < 10 ? ('0000' + node.id) : 
+                  node.id < 100 ? ('000' + node.id) : 
+                  node.id < 1000 ? ('00' + node.id) : 
+                  node.id < 10000 ? ('0' + node.id) : node.id
+                }}
+              </span>
+              @if (selectedBrgyId == 0) {
+                <span class="lit-id">brgy:</span>
+                <span class="voters-id">
+                  {{node.barangay}}
+                </span>
+              }
+            </div>
+            <span class="voters-name">{{ node.name }}</span>
+          </div>
+          <span
+            class="category"
+            [ngClass]="{
+              top: node.cat === 'Top Coordinator',
+              coordinator: node.cat === 'Coordinator',
+              leader: node.cat === 'Leader'
+            }"
+            >{{ node.cat }}</span
+          >
+        </div>
+        @if (isExpanded(node)) {
+        <ng-container>
+          <ng-container matTreeNodeOutlet></ng-container>
+        </ng-container>
+        } 
+
+        <!-- <div [@expandCollapse]="treeControl.isExpanded(node) ? 'expanded' : 'collapsed'">
+          <ng-container matTreeNodeOutlet></ng-container>
+        </div> -->
+      </mat-nested-tree-node>
+
+      <mat-tree-node *matTreeNodeDef="let node">
+        <li class="mat-tree-node">
+          <button mat-icon-button disabled>
+            @if (node.cat !== 'Member' && node.cat !== '') {
+            <mat-icon>chevron_right</mat-icon>
+            }
+          </button>
+
+          <div class="names">
+            <div class="id-holder">
+              <span class="lit-id">id:</span>
+              <span class="voters-id">
+                {{
+                  node.id < 10 ? ('0000' + node.id) : 
+                  node.id < 100 ? ('000' + node.id) : 
+                  node.id < 1000 ? ('00' + node.id) : 
+                  node.id < 10000 ? ('0' + node.id) : node.id
+                }}
+              </span>
+              @if (selectedBrgyId == 0) {
+                <span class="lit-id">brgy:</span>
+                <span class="voters-id">
+                  {{node.barangay}}
+                </span>
+              }
+            </div>
+            <span class="voters-name">{{ node.name }}</span>
+          </div>
+          @if (node.cat !== 'Member' && node.cat !== '') {
+          <span
+            class="category"
+            [ngClass]="{
+              top: node.cat === 'Top Coordinator',
+              coordinator: node.cat === 'Coordinator',
+              leader: node.cat === 'Leader'
+            }"
+            >{{ node.cat }}</span
+          >
+          }
+        </li>
+      </mat-tree-node>
+    </mat-tree>
+
+    @if (dataSource.data.length <= 0) {
+    <div class="no-data">
+      <mat-icon fontSet="material-icons-round">cloud_off</mat-icon>
+      <h1>No data</h1>
+    </div>
+    }
+  </div>
+  } @else if (viewType === 'table') {
+    <div class="tree-container">
+    <mat-table [dataSource]="tableDataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="topCoordinator">
+        <mat-header-cell *matHeaderCellDef> {{categoryCounts.topCoordinators}} Top Coordinators</mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.topCoordinator}} </mat-cell>
+      </ng-container>
+    
+      <!-- Coordinator Column -->
+      <ng-container matColumnDef="coordinator">
+        <mat-header-cell *matHeaderCellDef> {{categoryCounts.coordinators}} Coordinators </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.coordinator}} </mat-cell>
+      </ng-container>
+    
+      <!-- Family Member Column -->
+      <ng-container matColumnDef="familyMember">
+        <mat-header-cell *matHeaderCellDef> {{categoryCounts.familyLeaders}} Family Members </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.familyMember}} </mat-cell>
+      </ng-container>
+    
+      <!-- Member Column -->
+      <ng-container matColumnDef="member">
+        <mat-header-cell *matHeaderCellDef> {{categoryCounts.members}} Members </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.member}} </mat-cell>
+      </ng-container>
+    
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+  </div>
+  } @else {
+    <mat-table [dataSource]="dataSource2" >
+      <!-- Top Coordinator Column -->
+      <ng-container matColumnDef="topCoordinator">
+        <mat-header-cell *matHeaderCellDef> Top Coordinator </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.topCoordinator }} </mat-cell>
+      </ng-container>
+    
+      <!-- Coordinator Column -->
+      <ng-container matColumnDef="coordinator">
+        <mat-header-cell *matHeaderCellDef> Coordinator </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.coordinator }} </mat-cell>
+      </ng-container>
+    
+      <!-- Leader Column -->
+      <ng-container matColumnDef="leader">
+        <mat-header-cell *matHeaderCellDef> Leader </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.leader }} </mat-cell>
+      </ng-container>
+    
+      <!-- Member Column -->
+      <ng-container matColumnDef="member">
+        <mat-header-cell *matHeaderCellDef> Member </mat-header-cell>
+        <mat-cell *matCellDef="let row"> {{ row.member }} </mat-cell>
+      </ng-container>
+    
+      <mat-header-row *matHeaderRowDef="displayedColumns2"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns2;"></mat-row>
+    </mat-table>
+  }
+</div>

@@ -1,0 +1,78 @@
+<div mat-dialog-title>Edit Barangay</div>
+
+<mat-dialog-content>
+  <form #form
+    [formGroup]="editForm"
+    style="margin: 16px 12px">
+    <div style="display: flex; gap: 10px;">
+      <mat-form-field appearance="outline" style="width: 50%;">
+        <mat-label>Barangay Name</mat-label>
+        <input matInput formControlName="barangayName" required readonly />
+      </mat-form-field>
+
+      <div style="display: flex; gap: 10px; width: 50%;">
+        <mat-form-field appearance="outline" style="display: flex;">
+          <mat-label>Target</mat-label>
+          <input matInput formControlName="target" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="display: flex;">
+          <mat-label>Population</mat-label>
+          <input matInput formControlName="population" required />
+        </mat-form-field>
+      </div>
+    </div>
+    <mat-form-field style="width: 100%">
+      <mat-label>Assigned Encoder</mat-label>
+      <mat-chip-grid #chipGrid aria-label="Fruit selection">
+        @for (encoder of assignedEncoders; track encoder) {
+        <mat-chip-row (removed)="remove(encoder)">
+          {{
+            (
+              encoder.name.split(",")[0].trim() +
+              " " +
+              (encoder.name.split(",")[1].trim()
+                ? encoder.name.split(",")[1].trim() + " "
+                : "") +
+              encoder.name.split(",")[2].trim()
+            ).trim()
+          }}
+          <button matChipRemove [attr.aria-label]="'remove ' + encoder.name">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+        }
+      </mat-chip-grid>
+      <input
+        placeholder="Encoder..."
+        #encoderInput
+        formControlName="encoders"
+        [matChipInputFor]="chipGrid"
+        [matAutocomplete]="auto"
+      />
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        (optionSelected)="selected($event)"
+        [displayWith]="displayEncoder"
+      >
+        @for (encoder of filteredUsers$ | async; track encoder) {
+        <mat-option [value]="encoder">{{ 
+          (
+              encoder.name.split(",")[0].trim() +
+              " " +
+              (encoder.name.split(",")[1].trim()
+                ? encoder.name.split(",")[1].trim() + " "
+                : "") +
+              encoder.name.split(",")[2].trim()
+            ).trim()
+          
+          }}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>CANCEL</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()">SAVE CHANGES</button>
+</mat-dialog-actions>

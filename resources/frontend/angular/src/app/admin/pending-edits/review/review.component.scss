@@ -1,0 +1,16 @@
+
+:host {
+    box-sizing: content-box;
+
+    .data {
+        display: flex;
+        width: calc(100% / 2 - 15px);
+        flex-direction: column; 
+        padding: 6px;
+    }
+    
+    .changed-field {
+        border-radius: 4px; /* Optional: Add rounded corners */
+        background-color: #FFA500;
+      } 
+}

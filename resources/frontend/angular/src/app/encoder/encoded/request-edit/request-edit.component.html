@@ -1,0 +1,113 @@
+<div mat-dialog-title>Request Edit</div>
+<div style="height: 8px;"></div>
+<mat-dialog-content [formGroup]="frmVoter" style="display: flex; flex-direction: column;">
+    <div style="display: flex;">
+        <mat-form-field style="width: 100%;">
+            <mat-label>Choose Barangay</mat-label>
+            <mat-select formControlName="brgy"
+            (selectionChange)="onBarangayChange($event, null)"
+                placeholder="Barangay" required="true">
+                @for (brgy of barangays; track brgy) {
+                    <mat-option [value]="brgy.id">{{ brgy.name }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div style="display: flex; flex-direction: column;">
+        <mat-form-field style="width: 100%;">
+            <mat-label>Choose Category</mat-label>
+            <mat-select (selectionChange)="onCategoryChange($event, null)" 
+                formControlName="category" placeholder="Category" required="true">
+                @for (category of categories; track category) {
+                  <mat-optgroup [label]="category.name">
+                    @for (sub of category.sub; track sub) {
+                      <mat-option [value]="sub.id">{{sub.name}}</mat-option>
+                    }
+                  </mat-optgroup>
+                }
+            </mat-select>
+        </mat-form-field>
+        @if (selectedCatId == 2 || selectedCatId == 5) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Choose Top Coordinator</mat-label>
+            <input
+              type="text"
+              matInput
+              formControlName="head"
+              [matAutocomplete]="autoTop"
+              (input)="filterTopCoordinators($event.target)"
+            />
+            <mat-autocomplete #autoTop="matAutocomplete" [displayWith]="displayTopCoordinator">
+              @for (top of filteredTopCoordinatorsByBrgy; track top) {
+                <mat-option [value]="top">
+                  {{ top.lastname }}, {{ top.firstname }} {{ top.middle ? top.middle + "." : "" }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+      } @else if (selectedCatId == 3 || selectedCatId == 6) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Choose Coordinator</mat-label>
+            <input (input)="filterCoordinators($event.target)" type="text" matInput formControlName="head" [matAutocomplete]="autoCoordinator">
+            <mat-autocomplete #autoCoordinator="matAutocomplete" [displayWith]="displayCoordinator">
+              @for (coordinator of filteredCoordinatorsByBrgy; track coordinator) {
+                <mat-option [value]="coordinator">{{ coordinator.lastname }}, {{ coordinator.firstname }} {{ coordinator.middle ? coordinator.middle + "." : "" }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+      } @else if (selectedCatId == 4) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Choose Family Member</mat-label>
+            <input (input)="filterLeaders($event.target)" type="text" matInput formControlName="head" [matAutocomplete]="autoLeader">
+            <mat-autocomplete #autoLeader="matAutocomplete" [displayWith]="displayLeader">
+              @for (leader of filteredLeadersByBrgy; track leader) {
+                <mat-option [value]="leader">{{leader.lastname}}, {{leader.firstname}} {{leader.middle ? leader.middle + "." : ""}}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+      } @else {
+          <div style="width: 100%;"></div>
+      }
+    </div>
+    <div style="display: flex; flex-direction: column;">
+        <mat-form-field style="width: 100%;">
+            <mat-label>Firstname</mat-label>
+            <input autocomplete="off" formControlName="firstname" matInput placeholder="Firstname">
+        </mat-form-field>
+        <mat-form-field style="width: 100%;">
+            <mat-label>Middle Name</mat-label>
+            <input autocomplete="off" formControlName="middle" matInput placeholder="MI">
+        </mat-form-field>
+        <mat-form-field style="width: 100%;">
+            <mat-label>Lastname</mat-label>
+            <input autocomplete="off" formControlName="lastname" matInput placeholder="Lastname">
+        </mat-form-field>
+    </div>
+    
+    <div style="display: flex; flex-direction: column;">
+      <mat-form-field style="width: 100%">
+        <mat-label>Address</mat-label>
+        <input autocomplete="off" formControlName="address" matInput placeholder="Address">
+      </mat-form-field>
+        <mat-form-field style="width: 100%;">
+            <mat-label>Choose a date</mat-label>
+            <input autocomplete="off" matInput formControlName="dob" 
+            (dateChange)="onDateChange($event)" 
+              placeholder="Birthday" [matDatepicker]="picker"/>
+            <mat-datepicker-toggle matIconSuffix [for]="picker" ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field style="width: 100%;">
+            <mat-label>Precinct #</mat-label>
+            <input autocomplete="off" formControlName="precinct" matInput type="text" required="true" placeholder="Precinct #" autocomplete="off" />
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions style="display: flex; justify-content: end; margin-bottom: 10px;">
+    <button mat-button mat-dialog-close>CANCEL</button>
+    @if (data.request) {
+    <button mat-raised-button color="primary" (click)="onEdit()">REQUEST EDIT</button>
+    } @else {
+      <button mat-raised-button color="primary" (click)="onEdit()">APPLY CHANGES</button>
+    }
+</mat-dialog-actions>

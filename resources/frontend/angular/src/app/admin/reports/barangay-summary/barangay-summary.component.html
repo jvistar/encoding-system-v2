@@ -1,0 +1,59 @@
+@if (spinnerSvc.isLoading$ | async) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+<mat-toolbar>
+  <div class="content-title">
+    <mat-icon class="icon" fontSet="material-icons-round">description</mat-icon>
+    <h1>Barangay Summary</h1>
+  </div>
+  <div class="heading-buttons">
+    <button mat-icon-button color="primary" (click)="onPrint()">
+        <mat-icon class="icon" fontSet="material-icons-round">print</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+<div class="list-container">
+    <div class="table-container" #printArea>
+        <table mat-table [dataSource]="summary">
+            <ng-container matColumnDef="brgy">
+                <th mat-header-cell *matHeaderCellDef>Barangay</th>
+                <td mat-cell *matCellDef="let row">{{row.name}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="top">
+                <th mat-header-cell *matHeaderCellDef>Top Coordinators</th>
+                <td mat-cell *matCellDef="let row">{{row.tops | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="coor">
+                <th mat-header-cell *matHeaderCellDef>Coordinators</th>
+                <td mat-cell *matCellDef="let row">{{row.coordinators | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="leader">
+                <th mat-header-cell *matHeaderCellDef>Family Leaders</th>
+                <td mat-cell *matCellDef="let row">{{row.leaders | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="member">
+                <th mat-header-cell *matHeaderCellDef>Members</th>
+                <td mat-cell *matCellDef="let row">{{(row.members + row.top_directs + row.coor_directs) | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="total">
+                <th mat-header-cell *matHeaderCellDef>Total</th>
+                <td mat-cell *matCellDef="let row">{{row.total | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="target">
+                <th mat-header-cell *matHeaderCellDef>Target</th>
+                <td mat-cell *matCellDef="let row">{{row.target | number: '1.0-0'}}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns sticky: true;"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+    </div>
+</div>

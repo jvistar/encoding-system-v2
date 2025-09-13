@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>Select and match column to import</h2>
+
+@if (columns.length > 0) {
+    <mat-dialog-content>
+        @for (field of databaseFields; track field) {
+            <div style="display: flex; flex-direction: row; gap: 32px; align-items: center; justify-content: space-between;">
+                <label>{{field.label}}</label>
+                <mat-form-field>
+                    <mat-select style="width: 224px;" [(ngModel)]="columnMapping[field.key]">
+                        @for (column of columns; track column) {
+                        <mat-option [value]="column">{{column}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        }
+    </mat-dialog-content>
+}
+@else {
+    <h3>No columns founds</h3>
+}
+<mat-dialog-actions>
+    <button mat-button (click)="onImport()" color="primary">Import</button>
+    <button mat-button (click)="onCancel()">Cancel</button>
+</mat-dialog-actions>

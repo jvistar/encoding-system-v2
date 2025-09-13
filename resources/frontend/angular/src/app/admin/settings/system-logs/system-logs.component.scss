@@ -1,0 +1,26 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: calc(100vh - 56px - 64px - 56px);
+    flex-direction: column;
+
+    .list-container {
+        display: flex;
+        flex-direction: column;
+        max-height: 100%;
+        background-color: #fff;
+        border-radius: 6px;
+      }
+    
+      .table-container {
+        border-radius: 8px;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        max-height: 100%;
+    
+        table {
+          width: 100%;
+          height: calc(100vh - 56px - 64px - 56px);
+        }
+      }
+}

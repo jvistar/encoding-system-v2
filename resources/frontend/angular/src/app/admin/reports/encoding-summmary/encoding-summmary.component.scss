@@ -1,0 +1,59 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100vh;
+    flex-direction: column;
+    
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+    
+        .content-title {
+          display: flex;
+          align-items: center;
+  
+          mat-icon {
+              height: 48px;
+              width: 48px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: #2a9446;
+          }
+        }
+    }
+
+    .list-container {
+      background-color: #fff;
+      margin: 32px;
+      height: 100%;
+      max-height: calc(100% - 64px - 32px - 32px);
+      border-radius: 6px;
+      position: relative;
+
+        .table-container {
+          overflow-y: auto;
+          height: 100%;
+          max-height: 100%;
+          border-radius: 8px;
+    
+          .cdk-table {
+            width: 100%;
+
+            .cdk-column-brgy {
+              width: 220px;
+            }
+
+            .cdk-column-target, .cdk-column-population, .cdk-column-encoded {
+              width: 160px;
+            }
+
+            .cdk-column-progress {
+              width: 260px;
+            }
+          }
+        }      
+    }
+}

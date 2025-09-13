@@ -1,0 +1,164 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+    width: 100%;
+
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+
+        .content-title {
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .list-container {
+      background-color: #fff;
+      margin: 32px;
+      height: 100%;//calc(100% - 64px - 32px);
+      max-height: calc(100% - 128px);
+      border-radius: 6px;
+      position: relative;
+
+        .tree-container {
+          overflow: auto;
+          height: 100%;
+          border-radius: 8px;
+
+            .category {
+                background-color: #135c01;
+                color: #FFF;
+                font-size: 7pt;
+                padding: 4px 8px;
+                margin-left: 4px;
+                border-radius: 6px;
+            }
+
+            
+
+            .no-data {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: 100%;
+                justify-content: center;
+                color: #383e49;
+
+                mat-icon {
+                    height: 64px;
+                    width: 64px;
+                    font-size: 64px;
+                }
+            }
+        }
+
+        .no-data {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          height: 100%;
+          justify-content: center;
+          color: #383e49;
+
+          mat-icon {
+              height: 64px;
+              width: 64px;
+              font-size: 64px;
+          }
+      }
+    }
+
+    mat-tree {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      margin-top: 12px;
+    }
+
+    ::ng-deep .mat-tree-node {
+        min-width: 470px;
+        cursor: pointer;
+
+        .mat-tree-node {
+            margin-left: 32px;
+        }
+    }
+
+    ::ng-deep .mat-nested-tree-node {
+        display: block;
+        min-width: 470px;
+
+        .mat-nested-tree-node {
+            margin-left: 32px;
+        }
+
+        .mat-tree-node {
+            margin-left: 32px;
+        }
+    }
+
+
+      /* .tree-node-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      
+     
+      .tree-line {
+        position: absolute;
+        left: -10px; 
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background-color: #000;
+      }
+      
+      .mat-tree-node .tree-line {
+        height: 100%;
+      }
+      
+      .mat-tree-node .tree-children::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -20px; 
+        width: 20px;
+        height: 1px;
+        background-color: #000; 
+      }
+      
+      
+      .tree-children {
+        position: relative;
+        margin-left: 24px;
+      } */
+
+      .top {
+        background-color:  #22770d !important;
+      }
+      
+    .coordinator {
+    background-color: #a08304 !important;
+    }
+    
+    .leader {
+    background-color: #0341b3 !important;
+    }
+}
+
+.mat-tree-node button[color="warn"] {
+  opacity: 0; /* Initially hidden */
+  transform: scale(0.8); /* Slightly scaled down */
+  transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth transition */
+}
+
+.mat-tree-node:hover button[color="warn"] {
+  opacity: 1; /* Fully visible on hover */
+  transform: scale(1); /* Scale back to normal size */
+}

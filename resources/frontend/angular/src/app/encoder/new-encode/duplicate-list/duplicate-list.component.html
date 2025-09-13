@@ -1,0 +1,70 @@
+<h3>Multiple Entries</h3>
+<div class="duplicate-list">
+  @for (key of getObjectKeys(dataChild); track key) { 
+        <div class="duplicate-data">
+            @for (item of dataChild[key]; track $index) {
+            <div class="data-type">
+                <div class="type-title">{{item.source == 'original' ? 'FIRST ENTRY' : 'ENTRY #' + ($index+1) }}</div>
+                <div class="data">
+                    <span class="label">ID: </span>
+                    <span class="value">{{
+                                            item.id < 10 ? ('0000' + item.id) : 
+                                            item.id < 100 ? ('000' + item.id) : 
+                                            item.id < 1000 ? ('00' + item.id) : 
+                                            item.id < 10000 ? ('0' + item.id) : item.id
+                                        }}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Category: </span>
+                    <span class="value">{{item.category_name}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Firstname: </span>
+                    <span class="value">{{item.firstname}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Mi: </span>
+                    <span class="value">{{item.middle}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Lastname: </span>
+                    <span class="value">{{item.lastname}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Address: </span>
+                    <span class="value">{{item.address}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Brgy: </span>
+                    <span class="value">{{item.brgy_name}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Precinct #: </span>
+                    <span class="value">{{item.precinct}}</span>
+                </div>
+                @if (item.category !== 1) {
+                <div class="data">
+                    <span class="label">{{item.category == 4 ? 'Family Leader: ' : (item.category == 3 ? 'Coordinator: ' : (item.category == 2 ? 'Top Coordinator: ' : (item.category == 1 ? 'N/A' : '')))  }}</span>
+                    <span class="value">{{item.category == 4 ? item.leader_name : (item.category == 3 ? item.coordinator_name : (item.category == 2 ? item.top_name : (item.category == 1 ? 'N/A' : '')))  }}</span>
+                </div>
+                }
+                <div class="data">
+                    <span class="label">Date Encoded: </span>
+                    <span class="value">{{item.created_at | date: 'shortDate'}}</span>
+                </div>
+                <div class="data">
+                    <span class="label">Encoded By: </span>
+                    <span class="value">{{
+                        item.userid ? (item.encoded_by.split(',')[0].trim() + ' ' + 
+                        (item.encoded_by.split(',')[1].trim() ? item.encoded_by.split(',')[1].trim() + ' ' : '') + 
+                        item.encoded_by.split(',')[2].trim()).trim() : 'N/A'
+                    }}</span>
+                </div>
+                <div class="btns">
+                    <button mat-raised-button color="primary" (click)="onAccept(item)">Accept</button>
+                </div>
+            </div>
+            }
+        </div>
+    }
+</div>

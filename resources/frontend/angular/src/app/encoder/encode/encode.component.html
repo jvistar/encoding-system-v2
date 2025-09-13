@@ -1,0 +1,103 @@
+<mat-toolbar>
+    <div class="content-title">
+        <button mat-icon-button color="primary" matTooltip="Back" (click)="back()"> <!-- [routerLink]="['/encoder',{outlets: {encoder: ['encoded']}}]" -->
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>Encode</h1>
+    </div>
+</mat-toolbar>
+
+<div class="list-container">
+    <form action="" [formGroup]="frmEncode" (ngSubmit)="encodeDataClick()">
+        <div class="initial-detail">
+            <mat-form-field>
+                <mat-label>Choose Barangay</mat-label>
+                <mat-select formControlName="brgy" placeholder="Barangay" required="true" (selectionChange)="filterTopCoordinatorsByBrgy($event)">
+                    @for (brgy of barangays; track $index) {
+                    <mat-option [value]="brgy.id">{{brgy.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Choose Category</mat-label>
+                <mat-select #cat formControlName="category" placeholder="Category" required="true" (selectionChange)="onCategoryChange()">
+                    <mat-option value="1">Top Coordinator</mat-option>
+                    <mat-option value="2">Coordinator</mat-option>
+                    <mat-option value="3">Leader</mat-option>
+                    <mat-option value="4">Member</mat-option>
+                </mat-select>
+            </mat-form-field>
+            @if (cat.value != null) {
+                @if (cat.value != 1) {
+                <mat-form-field class="top-coords">
+                    <mat-label>Choose Top Coordinator</mat-label>
+                    <input type="text" matInput formControlName="top" placeholder="Top Coordinator" [matAutocomplete]="tops" autocomplete="off">
+                    <mat-autocomplete #tops="matAutocomplete" [displayWith]="displayTopsFn" (optionSelected)="filterCoordinatorsByTopCoordinator($event)">
+                        @for (top of filteredTops | async; track top) {
+                            <mat-option [value]="top">{{top.firstname}} {{top.middle != null ? (top.middle + '.') : ' ' }} {{top.lastname}}</mat-option>
+                          }
+                    </mat-autocomplete>
+                </mat-form-field>
+                    
+                    @if (cat.value != 2) {
+                        <mat-form-field class="coordinator">
+                            <mat-label>Choose Coordinator</mat-label>
+                            <input type="text" matInput formControlName="coordinator" placeholder="Coordinator" [matAutocomplete]="coords" autocomplete="off">
+                            <mat-autocomplete #coords="matAutocomplete" [displayWith]="displayCoordinatorsFn" (optionSelected)="filterLeadersByCoordinator($event)">
+                                @for (coordinator of filteredCoordinators | async; track coordinator) {
+                                    <mat-option [value]="coordinator">{{coordinator.firstname}} {{coordinator.middle != null ? (coordinator.middle + '.') : ' ' }} {{coordinator.lastname}}</mat-option>
+                                  }
+                            </mat-autocomplete>
+                        </mat-form-field>
+                        @if (cat.value != 3) {
+                            <mat-form-field class="leader">
+                                <mat-label>Choose Leader</mat-label>
+                                <input type="text" matInput formControlName="leader" placeholder="Leader" [matAutocomplete]="leaders" autocomplete="off">
+                                <mat-autocomplete #leaders="matAutocomplete" [displayWith]="displayLeadersFn">
+                                    @for (leader of filteredLeaders | async; track leader) {
+                                        <mat-option [value]="leader">{{leader.firstname}} {{leader.middle != null ? (leader.middle + '.') : ' ' }} {{leader.lastname}}</mat-option>
+                                      }
+                                </mat-autocomplete>
+                            </mat-form-field>
+                        }
+                    }
+                }
+            }
+            
+        </div>
+        <div class="list" formArrayName="info">
+            <div style="    display: flex; align-items: center;">
+                <h1 style="margin: 0;">Personal Information</h1>
+                <button mat-icon-button color="primary" type="button" matTooltip="Add Member" matTooltipPosition="right" (click)="add()">
+                    <mat-icon>person_add</mat-icon>
+                </button>
+            </div>
+            @for (listForm of list().controls; let i = $index; track listForm;) {
+            <div class="list-data" [formGroupName]="i">
+                <mat-form-field>
+                    <mat-label>Firstname</mat-label>
+                    <input matInput type="text" formControlName="firstname" required="true" placeholder="Firstname" autocomplete="off">
+                </mat-form-field>
+                <mat-form-field class="mi">
+                    <mat-label>Mi</mat-label>
+                    <input matInput type="text" formControlName="mi" placeholder="Mi" autocomplete="off">
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Lastname</mat-label>
+                    <input matInput type="text" formControlName="lastname" required="true" placeholder="Lastname" autocomplete="off">
+                </mat-form-field>
+
+                @if (list().length > 1) {
+                <button mat-icon-button matTooltip="Remove" (click)="remove(i)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+                }
+                
+            </div>
+            }
+
+            <button type="submit" mat-raised-button color="primary">Encode</button> &nbsp;
+            <button type="button" mat-button (click)="discard()">Discard</button>
+        </div>
+    </form>
+</div>

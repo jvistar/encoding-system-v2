@@ -1,0 +1,167 @@
+:host {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+
+    mat-toolbar {
+        display: flex;
+        flex-direction: row;
+        background-color: #fff;
+        justify-content: space-between;
+
+        .content-title {
+            display: flex;
+            align-items: center;
+
+            .dashboard-icon {
+                height: 48px;
+                width: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2a9446;
+            }
+        }
+    }
+
+    .content-wrapper {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin: 32px;
+        gap: 32px;
+
+        .greetings-area {
+            display: flex;
+            flex-direction: column;
+            color: #383e49;
+
+            .greeting {
+                font-size: 46px;
+                line-height: 46px;
+                margin-bottom: 12px;
+                color: #004718;
+            }
+
+            .date-today {
+                font-size: 18px;
+                margin-left: 2px;
+            }
+        }
+
+        .data-area {
+            box-sizing: border-box;
+            background-color: #FFF;
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+
+            .numbers {
+                display: flex;
+                flex-direction: row;
+                gap: 32px;
+
+                .unassigned-area {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    width: 100%;
+
+                    .category-title {
+                        color: #2a9446;
+                        font-weight: 300;
+                    }
+
+                    .unassigned-value {
+                        color: #004718;
+                        font-size: 92px;
+                        line-height: 64px;
+                        font-weight: 500;
+                        text-align: right;
+                    }
+
+                    .title {
+                        text-align: right;
+                    }
+                }
+            }
+
+            .actual-data-area {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 64px;
+
+                .category-data {
+                    display: flex;
+                    flex-direction: column;
+                    height: 64px;
+                    width: 128px;
+                    justify-content: center;
+
+                    .category-title {
+                        color: #2a9446;
+                        font-weight: 300;
+                    }
+
+                    .category-value {
+                        color: #004718;
+                        font-size: 64px;
+                        line-height: 64px;
+                        font-weight: 500;
+                    }
+                }
+                
+            }
+
+            .data-date {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+
+                .data-date-title {
+                    color: #383e49;
+                }
+
+                .data-date-value {
+                    font-weight: 500;
+                }
+
+
+            }
+        }
+
+        .progress-area {
+            background-color: #FFF;
+            //height: calc(100% - 124px - 224px);
+            padding: 24px;
+
+            display: flex;
+            flex-direction: column;
+
+            .data-date {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+
+                .data-date-title {
+                    color: #383e49;
+                }
+
+                .data-date-value {
+                    font-weight: 500;
+                }
+
+            }
+        }
+    }
+
+    ::ng-deep .mat-progress-bar-buffer {
+        height: 10px; /* Adjust the height as needed */
+      }
+
+}

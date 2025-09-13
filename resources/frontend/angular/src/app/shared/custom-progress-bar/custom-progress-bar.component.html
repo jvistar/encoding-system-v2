@@ -1,0 +1,10 @@
+<div class="progress-bar-container">
+  <div
+    class="progress-bar-fill"
+    [style.width.%]="(currentValue / totalValue) * 100"
+    [style.background-color]="color"
+  ></div>
+</div>
+<div class="progress-bar-text">
+  {{ currentValue | number }} out of {{ totalValue | number}}
+</div>

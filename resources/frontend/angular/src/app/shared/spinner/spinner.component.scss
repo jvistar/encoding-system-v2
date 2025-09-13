@@ -1,0 +1,10 @@
+.spinner-container {
+  position: absolute;
+  width: calc(100% - 292px);
+  height: 100%;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3a3a3a4a;
+}

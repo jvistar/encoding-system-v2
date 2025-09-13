@@ -1,0 +1,179 @@
+@if (spinnerSvc.isLoading$ | async) {
+  <div class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+}
+<mat-toolbar>
+  <div class="content-title">
+    <button mat-icon-button color="primary" matTooltip="Back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Voter's Assignment</h1>
+  </div>
+  <!-- <div class="search-container">
+    <input (keyup)="applyFilter($event)" #search type="text" placeholder="Search..." class="search-input">
+  </div> -->
+  <div class="heading-buttons">
+    <button mat-icon-button color="primary" (click)="onSaveAssignedVoters()">
+        <mat-icon fontSet="material-icons-round">save</mat-icon>
+      </button>
+  </div>
+</mat-toolbar>
+
+<div class="content-container">
+  <div class="voters-list" style="width: 100%;">
+    <div style="display: flex; flex-direction: column; height: 100%">
+      <h2>Unassigned Voters</h2>
+      <div class="mat-area">
+        <mat-form-field style="width: 50%">
+          <mat-label>Barangay</mat-label>
+          <mat-select (selectionChange)="onBarangayChange($event)">
+            @for (brgy of barangays; track brgy) {
+            <mat-option [value]="brgy.id">{{ brgy.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field style="width: 50%">
+          <mat-label>Search</mat-label>
+          <input
+            [disabled]="!originalfilteredVotersByBrgy.length"
+            matInput
+            (keyup)="applyFilter($event)"
+            autocomplete="off"
+            placeholder="Lastname|Firstname"
+          />
+        </mat-form-field>
+      </div>
+      @if (filteredVotersByBrgy.length > 0) {
+      <mat-list style="overflow-y: scroll; height: 100%">
+        @for (voter of filteredVotersByBrgy; track voter) {
+        <mat-list-item class="item">
+          <div class="list-item">
+            <div style="display: flex; flex-direction: column;">
+            <div><span>{{ voter.lastname }}, {{ voter.firstname }}
+              {{ voter.middle }}</span></div>
+              @if (voter.votersId) {
+              <div style="display: flex; gap: 5px;">
+                <span class="lit-id">id:</span><span class="voters-id">{{voter.votersId}}</span>
+                <span class="lit-id">lastname:</span><span class="voters-id">{{voter.vlastname}}</span>
+                <span class="lit-id">firstname:</span><span class="voters-id">{{voter.vfirstname}}</span>
+                <span class="lit-id">middle:</span><span class="voters-id">{{voter.vmiddle ? voter.vmiddle.charAt(0) : ''}}</span>
+              </div>
+              }
+            </div>
+            <button mat-icon-button (click)="onAssignedVoter(voter)">
+              <mat-icon fontSet="material-icons-round">chevron_right</mat-icon>
+            </button>
+          </div>
+        </mat-list-item>
+        }
+      </mat-list>
+      } @else {
+      <div class="no-data">
+        <mat-icon fontSet="material-icons-round">cloud_off</mat-icon>
+        <h1>No data</h1>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="voters-list">
+    <div style="display: flex; flex-direction: column; height: 100%">
+      <h2>Assign Voters</h2>
+      <div class="mat-area" [formGroup]="form">
+        @if (isLoading) {
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="40"
+          ></mat-progress-spinner>
+          }
+        <mat-form-field style="min-width: 200px; width: 200px;" appLoadingCursor>
+          <mat-label>Select Category</mat-label>
+          <mat-select (selectionChange)="onSelectCategory($event)" formControlName="category" required>
+            @for (category of categoryMapping; track category) {
+              <mat-optgroup [label]="category.name">
+                @for (sub of category.sub; track sub) {
+                  <mat-option [value]="sub.id">{{sub.name}}</mat-option>
+                }
+              </mat-optgroup>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (selectedCatId === 2 || selectedCatId === 5) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Select Top Coordinator</mat-label>
+            <input type="text" matInput (input)="filterTopCoordinators($event.target)" formControlName="head"
+              [matAutocomplete]="topAuto" placeholder="Top Coordinator" autocomplete="off">
+            <mat-autocomplete #topAuto="matAutocomplete" [displayWith]="displayTop">
+              @if (selectedBrgyId == 0) {
+                <mat-option>Please Choose Barangay</mat-option>
+              }
+              @for (topCoor of filteredTopCoordinatorsByBrgy | async; track topCoor) {
+                <mat-option [value]="topCoor">
+                  {{topCoor.lastname}}, {{topCoor.firstname}} {{topCoor.middle ? topCoor.middle : ''}}
+                </mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (selectedCatId === 3 || selectedCatId === 6) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Select Coordinator</mat-label>
+            <input type="text" matInput 
+              (input)="filterCoordinators($event.target)" formControlName="head"
+              [matAutocomplete]="coorAuto" placeholder="Coordinator">
+            <mat-autocomplete #coorAuto="matAutocomplete" [displayWith]="displayCoor">
+              @if (selectedBrgyId == 0) {
+                <mat-option>Please Choose Barangay</mat-option>
+              }
+              @for (coor of filteredCoordinatorsByBrgy | async; track coor) {
+                <mat-option [value]="coor">
+                  {{coor.lastname}}, {{coor.firstname}} {{coor.middle ? coor.middle : ''}}
+                </mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        } @else if (selectedCatId === 4) {
+          <mat-form-field style="width: 100%;">
+            <mat-label>Select Family Leader</mat-label>
+            <input type="text" matInput 
+              (input)="filterLeaders($event.target)" formControlName="head"
+              [matAutocomplete]="leaderAuto" placeholder="Family Leader">
+            <mat-autocomplete #leaderAuto="matAutocomplete" [displayWith]="displayLeader">
+              @if (selectedBrgyId == 0) {
+                <mat-option>Please Choose Barangay</mat-option>
+              }
+              @for (leader of filteredLeadersByBrgy | async; track leader) {
+                <mat-option [value]="leader">
+                  {{leader.lastname}}, {{leader.firstname}} {{leader.middle ? leader.middle : ''}}
+                </mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        }
+
+      </div>
+      @if (assignedVoters.length > 0) {
+      <mat-list style="overflow-y: scroll; height: 100%">
+        @for (voter of assignedVoters; track voter) {
+        <mat-list-item class="item">
+          <div class="list-item">
+            <span
+              >{{ voter.lastname }}, {{ voter.firstname }}
+              {{ voter.middle ? voter.middle.charAt(0) : "" }}</span
+            >
+            <button mat-icon-button (click)="onRemoveAssignedVoter(voter)">
+              <mat-icon fontSet="material-icons-round">close</mat-icon>
+            </button>
+          </div>
+        </mat-list-item>
+        }
+      </mat-list>
+      } @else {
+      <div class="no-data">
+        <mat-icon fontSet="material-icons-round">cloud_off</mat-icon>
+        <h1>No data</h1>
+      </div>
+      }
+    </div>
+  </div>
+</div>

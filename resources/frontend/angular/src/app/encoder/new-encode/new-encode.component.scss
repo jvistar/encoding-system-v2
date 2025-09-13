@@ -1,0 +1,100 @@
+:host {
+  display: flex;
+  flex: 1 1 0;
+  height: 100%;
+  flex-direction: column;
+
+  .drawer {
+    display: flex;
+    flex: 1 1 0;
+    height: 100%;
+    flex-direction: column;
+
+    .drawer-content {
+      overflow-y: hidden;
+    }
+
+    .right-drawer {
+      width: 292px;
+      padding: 12px;
+    }
+
+    mat-toolbar {
+      display: flex;
+      flex-direction: row;
+      background-color: #fff;
+      justify-content: space-between;
+
+      .content-title {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .content {
+      background-color: #fff;
+      flex: 1 1 auto;
+      margin: 32px;
+      padding: 32px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: row;
+      gap: 32px;
+      overflow: hidden;
+
+      .input-area {
+        display: flex;
+        flex-direction: column;
+        width: 400px;
+        max-width: 400px;
+        //overflow-y: auto;
+        height: 100%;
+
+        .fn-mi {
+          display: flex;
+          flex-direction: column;
+
+          mat-form-field {
+            width: 100%;
+          }
+        }
+
+        .address {
+          width: 100%;
+        }
+
+        .dob {
+          width: 100%;
+        }
+
+        .precinct {
+          width: calc(100% / 2 - 15px);
+        }
+
+        button {
+          min-height: 42px;
+        }
+      }
+
+      .list-container {
+        display: flex;
+        flex-direction: column;
+        flex: 1; /* Occupies remaining space */
+        overflow: auto; /* Enables scrolling if content overflows */
+
+        .heading {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+    }
+  }
+}
+
+.cdk-column-action {
+  width: 120px;
+  max-width: 120px;
+  align-items: end;
+}

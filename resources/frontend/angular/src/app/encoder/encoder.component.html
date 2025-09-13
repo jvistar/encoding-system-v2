@@ -1,0 +1,61 @@
+<div class="wrapper">
+  <div class="nav">
+    <div>
+      <div class="logo-container">
+        <img src="assets/logos/primary.svg" alt="" />
+      </div>
+      <mat-nav-list class="nav-list">
+        <a mat-list-item [routerLink]="[{ outlets: { encoder: ['home'] } }]">
+          <div class="icon-text">
+            <mat-icon>home</mat-icon>
+            <span>Home</span>
+          </div>
+        </a>
+        <a mat-list-item [routerLink]="[{ outlets: { encoder: ['encoded'] } }]">
+          <div class="icon-text">
+            <mat-icon>edit_note</mat-icon>
+            <span>Encoding</span>
+          </div>
+        </a>
+       <!--  <a mat-list-item [routerLink]="[{ outlets: { encoder: ['voters-assignment'] } }]">
+          <div class="icon-text">
+            <mat-icon>switch_account</mat-icon>
+            <span>Voter's Assignment</span>
+          </div>
+        </a> -->
+        <a mat-list-item [routerLink]="[{ outlets: { encoder: ['imported-voters'] } }]">
+          <div class="icon-text">
+            <mat-icon>import_contacts</mat-icon>
+            <span>Imported Voters</span>
+          </div>
+        </a>
+        <a mat-list-item href="#" [routerLink]="[{ outlets: { encoder: ['history'] } }]">
+          <div class="icon-text">
+            <mat-icon>history</mat-icon>
+            <span>History</span>
+          </div>
+        </a>
+      </mat-nav-list>
+    </div>
+    <div class="user-detail-wrapper">
+      <div class="user-detail" (click)="openUserDetail()">
+        <mat-icon style="height: 32px; width: 32px; font-size: 32px"
+          >account_circle</mat-icon
+        >
+        <div class="user">
+          <span>{{user.firstname}} {{user.mi ?? ''}} {{user.lastname}}</span>
+          <span style="font-size: 8pt">Encoder</span>
+        </div>
+      </div>
+      <div class="logout-wrapper">
+        <button mat-button color="primary" style="width: 292px; color: #fff" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="content-container" style="width: calc(100% - 292px);">
+    <router-outlet name="encoder"></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div mat-dialog-title>
+    Edit Imported Voter
+</div>
+<mat-dialog-content>
+    <div style="display: flex; flex-direction: column-reverse; gap: 10px; width: 100%;" [formGroup]="frmImportedVoter">
+        <div style="display: flex; gap: 10px;">
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Choose Barangay</mat-label>
+                <mat-select formControlName="brgy">
+                    @for (brgy of barangays; track brgy) {
+                    <mat-option [value]="brgy.id">{{brgy.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Address</mat-label>
+                <input matInput
+                       placeholder="Address"
+                       formControlName="address">
+            </mat-form-field>
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Precinct</mat-label>
+                <input matInput
+                       placeholder="Precinct"
+                       formControlName="precinct">
+            </mat-form-field>
+        </div>
+        <div style="display: flex; gap: 10px">
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Firstname</mat-label>
+                <input matInput
+                       placeholder="Firstname"
+                       formControlName="firstname"
+                       required>
+            </mat-form-field>
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Middle Name</mat-label>
+                <input matInput
+                       placeholder="Middle Name"
+                       formControlName="middle"
+                       required>
+            </mat-form-field>
+            <mat-form-field style="width: calc(100% / 3);">
+                <mat-label>Lastname</mat-label>
+                <input matInput
+                       placeholder="Lastname"
+                       formControlName="lastname"
+                       required>
+            </mat-form-field>
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions style="display: flex; justify-content: end; margin: 0 12px; margin-bottom: 12px;">
+    <button mat-stroked-button color="warn" mat-dialog-close>CANCEL</button>
+    <button mat-raised-button color="primary" (click)="onApplyChanges()">APPLY CHANGES</button>
+</mat-dialog-actions>

@@ -1,0 +1,32 @@
+<div mat-dialog-title>New Barangay</div>
+<mat-dialog-content>
+    <form #form
+      [formGroup]="newForm"
+      style="margin: 16px 12px">
+      <div style="display: flex; gap: 10px; flex-direction: column;">
+        <mat-form-field appearance="outline" style="display: flex;">
+          <mat-label>Barangay Name</mat-label>
+          <input matInput formControlName="barangayName" required />
+        </mat-form-field>
+  
+        <div style="display: flex; gap: 10px; width: 100%;">
+          <mat-form-field appearance="outline" style="display: flex;">
+            <mat-label>Target</mat-label>
+            <input matInput formControlName="target" required />
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" style="display: flex;">
+            <mat-label>Population</mat-label>
+            <input matInput formControlName="population" required />
+          </mat-form-field>
+        </div>
+
+        <mat-checkbox formControlName="particular">Not a regular barangay</mat-checkbox>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close>CANCEL</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">SAVE</button>
+  </mat-dialog-actions>
+  
